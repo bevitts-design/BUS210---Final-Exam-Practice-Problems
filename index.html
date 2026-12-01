@@ -169,6 +169,16 @@
             .problem-card { padding: 18px; }
             .self-check-section { padding: 20px 16px; }
         }
+
+        .application-jump { display: inline-block; color: var(--gold-light); margin-bottom: 18px; font-size: 0.9rem; }
+        .application-practice .quiz-opt { display: block; width: 100%; text-align: left; font: inherit; font-size: 0.9rem; min-height: 44px; }
+        .application-practice .quiz-opt.incorrect { text-decoration: none; }
+        .application-practice .quiz-feedback { display: block; white-space: pre-line; }
+        .application-practice .quiz-feedback:empty { margin: 0; padding: 0; }
+        .application-practice .score-bar { flex-wrap: wrap; margin: 0 0 20px; padding: 0; border: 0; }
+        .application-practice .reset-btn { min-height: 44px; }
+        .application-jump:focus-visible,
+        .application-practice :focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
     </style>
 </head>
 <body>
@@ -189,6 +199,7 @@
 
     <!-- ═══════════════ TVM (Ch. 4 & 5) ═══════════════ -->
     <div id="TVM" class="tab-content" style="display:block;">
+        <a class="application-jump" href="#TVM-application-title">Jump to TVM Application Practice ↓</a>
         <div class="section-label">📋 In-Class Problems · Ch. 4 &amp; 5</div>
 
         <div class="problem-card">
@@ -348,10 +359,18 @@
                 <button class="reset-btn" onclick="resetSection('tvm',10)">↺ Reset</button>
             </div>
         </div>
+        <section class="self-check-section application-practice" id="TVM-application" aria-labelledby="TVM-application-title">
+            <div class="self-check-header">
+                <h2 id="TVM-application-title" tabindex="-1">TVM Application Practice</h2>
+            </div>
+            <p class="self-check-sub">Choose one answer per question for immediate feedback. Reset the set to try again.</p>
+            <noscript><p>Enable JavaScript to answer the practice questions and see feedback.</p></noscript>
+        </section>
     </div><!-- end TVM -->
 
     <!-- ═══════════════ BONDS (Ch. 7) ═══════════════ -->
     <div id="Bonds" class="tab-content">
+        <a class="application-jump" href="#Bonds-application-title">Jump to Bonds Application Practice ↓</a>
         <div class="section-label">📋 In-Class Problems · Ch. 7</div>
 
         <div class="problem-card">
@@ -510,10 +529,18 @@
                 <button class="reset-btn" onclick="resetSection('bond',10)">↺ Reset</button>
             </div>
         </div>
+        <section class="self-check-section application-practice" id="Bonds-application" aria-labelledby="Bonds-application-title">
+            <div class="self-check-header">
+                <h2 id="Bonds-application-title" tabindex="-1">Bonds Application Practice</h2>
+            </div>
+            <p class="self-check-sub">Choose one answer per question for immediate feedback. Reset the set to try again.</p>
+            <noscript><p>Enable JavaScript to answer the practice questions and see feedback.</p></noscript>
+        </section>
     </div><!-- end Bonds -->
 
     <!-- ═══════════════ EQUITIES (Ch. 8, 9, 10) ═══════════════ -->
     <div id="Equities" class="tab-content">
+        <a class="application-jump" href="#Equities-application-title">Jump to Equity Application Practice ↓</a>
         <div class="section-label">📋 In-Class Problems · Ch. 8, 9 &amp; 10</div>
 
         <div class="problem-card">
@@ -663,10 +690,18 @@
                 <button class="reset-btn" onclick="resetSection('eq',10)">↺ Reset</button>
             </div>
         </div>
+        <section class="self-check-section application-practice" id="Equities-application" aria-labelledby="Equities-application-title">
+            <div class="self-check-header">
+                <h2 id="Equities-application-title" tabindex="-1">Equity Application Practice</h2>
+            </div>
+            <p class="self-check-sub">Choose one answer per question for immediate feedback. Reset the set to try again.</p>
+            <noscript><p>Enable JavaScript to answer the practice questions and see feedback.</p></noscript>
+        </section>
     </div><!-- end Equities -->
 
     <!-- ═══════════════ WACC ═══════════════ -->
     <div id="WACC" class="tab-content">
+        <a class="application-jump" href="#WACC-application-title">Jump to WACC Application Practice ↓</a>
         <div class="section-label">📋 In-Class Problems · WACC</div>
 
         <div class="problem-card">
@@ -717,10 +752,18 @@
                 <ul><li><strong>Calculate the WACC.</strong></li></ul>
             </div>
         </div>
+        <section class="self-check-section application-practice" id="WACC-application" aria-labelledby="WACC-application-title">
+            <div class="self-check-header">
+                <h2 id="WACC-application-title" tabindex="-1">WACC Application Practice</h2>
+            </div>
+            <p class="self-check-sub">Choose one answer per question for immediate feedback. Reset the set to try again.</p>
+            <noscript><p>Enable JavaScript to answer the practice questions and see feedback.</p></noscript>
+        </section>
     </div><!-- end WACC -->
 
 </div><!-- end page-wrap -->
 
+<script src="application-questions.js"></script>
 <script>
     function openGroup(evt, groupName) {
         document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
@@ -764,6 +807,95 @@
         const badge = document.getElementById(prefix + '-score');
         if (badge) badge.textContent = '0 / ' + count;
     }
+
+    function renderApplicationPractice(tab, questions) {
+        const section = document.getElementById(tab + '-application');
+        const heading = section.querySelector('h2');
+        const controls = document.createElement('div');
+        controls.className = 'score-bar';
+
+        const score = document.createElement('p');
+        score.className = 'score-badge';
+        const reset = document.createElement('button');
+        reset.type = 'button';
+        reset.className = 'reset-btn';
+        reset.textContent = 'Reset application practice';
+        controls.append(score, reset);
+        section.append(controls);
+
+        const attempts = new Map();
+        function showScore() {
+            const correct = [...attempts.values()].filter(Boolean).length;
+            score.textContent = correct + ' correct · ' + attempts.size + ' of ' + questions.length + ' answered';
+        }
+
+        const cards = questions.map(({ prompt, options, answer, explanation }, index) => {
+            const card = document.createElement('div');
+            card.className = 'quiz-card';
+            card.setAttribute('role', 'group');
+
+            const question = document.createElement('h3');
+            question.className = 'quiz-q';
+            question.id = section.id + '-q' + (index + 1);
+            question.textContent = (index + 1) + '. ' + prompt;
+            card.setAttribute('aria-labelledby', question.id);
+
+            const choices = document.createElement('div');
+            choices.className = 'quiz-opts';
+
+            const feedback = document.createElement('p');
+            feedback.className = 'quiz-feedback';
+            feedback.setAttribute('role', 'status');
+
+            const buttons = options.map(([label, misconception], choice) => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'quiz-opt';
+                button.textContent = String.fromCharCode(65 + choice) + '. ' + label;
+                button.addEventListener('click', () => {
+                    if (attempts.has(index)) return;
+
+                    const correct = choice === answer;
+                    attempts.set(index, correct);
+                    buttons.forEach(option => {
+                        option.classList.add('locked');
+                        option.setAttribute('aria-disabled', 'true');
+                    });
+                    buttons[answer].classList.add('correct');
+                    if (!correct) button.classList.add('incorrect');
+                    feedback.classList.add(correct ? 'correct-fb' : 'incorrect-fb');
+                    const correctLabel = buttons[answer].textContent;
+                    feedback.textContent = correct
+                        ? 'Correct. ' + explanation
+                        : 'Incorrect. ' + misconception + '\nCorrect answer · ' + correctLabel + '\n' + explanation;
+                    showScore();
+                });
+                return button;
+            });
+
+            choices.append(...buttons);
+            card.append(question, choices, feedback);
+            section.append(card);
+            return { buttons, feedback };
+        });
+
+        reset.addEventListener('click', () => {
+            attempts.clear();
+            cards.forEach(({ buttons, feedback }) => {
+                buttons.forEach(button => {
+                    button.className = 'quiz-opt';
+                    button.removeAttribute('aria-disabled');
+                });
+                feedback.className = 'quiz-feedback';
+                feedback.textContent = '';
+            });
+            showScore();
+            heading.focus();
+        });
+        showScore();
+    }
+
+    Object.entries(applicationQuestions).forEach(([tab, questions]) => renderApplicationPractice(tab, questions));
 </script>
 </body>
 </html>
