@@ -1,901 +1,439 @@
-<!DOCTYPE html>
+<!doctype html>
+<!-- Generated from study-notes.md with npm run build. -->
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BUS210 Final Exam Review</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --navy:      #0a1628;
-            --navy-mid:  #112240;
-            --navy-card: #0d1f3c;
-            --gold:      #c9a84c;
-            --gold-light:#e8c96d;
-            --ice:       #d6e4f0;
-            --muted:     #a8b8cc;
-            --white:     #ffffff;
-            --teal:      #3eb8a8;
-            --green:     #4caf7d;
-            --red:       #e05757;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: 'DM Sans', sans-serif;
-            background: linear-gradient(160deg, #0a1628 0%, #112240 60%, #0d1f3c 100%);
-            min-height: 100vh;
-            color: var(--ice);
-            background-attachment: fixed;
-        }
-        body::before {
-            content: '';
-            position: fixed;
-            inset: 0;
-            background-image:
-                linear-gradient(rgba(201,168,76,0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(201,168,76,0.03) 1px, transparent 1px);
-            background-size: 48px 48px;
-            pointer-events: none;
-            z-index: 0;
-        }
-        .page-wrap {
-            position: relative;
-            z-index: 1;
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 40px 24px 80px;
-        }
-        .hero {
-            text-align: center;
-            padding: 48px 0 40px;
-            border-bottom: 2px solid var(--gold);
-            margin-bottom: 40px;
-        }
-        .hero-eyebrow {
-            font-family: 'DM Mono', monospace;
-            font-size: 0.72rem;
-            letter-spacing: 0.18em;
-            color: var(--gold);
-            text-transform: uppercase;
-            margin-bottom: 12px;
-        }
-        .hero h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(2rem, 5vw, 3rem);
-            color: var(--white);
-            line-height: 1.15;
-            margin-bottom: 12px;
-        }
-        .hero p { color: var(--muted); font-size: 0.95rem; max-width: 520px; margin: 0 auto; }
-        .tabs { display: flex; gap: 8px; margin-bottom: 32px; flex-wrap: wrap; }
-        .tab-link {
-            font-family: 'DM Mono', monospace;
-            font-size: 0.8rem;
-            letter-spacing: 0.05em;
-            padding: 10px 20px;
-            border: 1px solid rgba(201,168,76,0.3);
-            border-radius: 6px;
-            background: transparent;
-            color: var(--muted);
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-        .tab-link:hover { border-color: var(--gold); color: var(--gold-light); background: rgba(201,168,76,0.06); }
-        .tab-link.active { background: var(--gold); border-color: var(--gold); color: var(--navy); font-weight: 600; }
-        .tab-content { display: none; }
-        .section-label {
-            font-family: 'DM Mono', monospace;
-            font-size: 0.68rem;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
-            color: var(--gold);
-            margin-bottom: 16px;
-            padding-bottom: 8px;
-            border-bottom: 1px solid rgba(201,168,76,0.2);
-        }
-        .problem-card {
-            background: var(--navy-mid);
-            border: 1px solid rgba(201,168,76,0.18);
-            border-radius: 10px;
-            padding: 24px 28px;
-            margin-bottom: 20px;
-            transition: border-color 0.2s;
-        }
-        .problem-card:hover { border-color: rgba(201,168,76,0.4); }
-        .problem-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--white); margin-bottom: 12px; }
-        .problem-card p { color: var(--ice); line-height: 1.65; margin-bottom: 12px; font-size: 0.95rem; }
-        .problem-card strong { color: var(--gold-light); }
-        .problem-card ul { margin: 8px 0 0 18px; color: var(--ice); font-size: 0.92rem; line-height: 1.8; }
-        .sub-problem {
-            background: rgba(10,22,40,0.5);
-            border-radius: 6px;
-            padding: 14px 16px;
-            margin-top: 14px;
-            border-left: 3px solid var(--gold);
-        }
-        .sub-problem p { margin-top: 6px; margin-bottom: 6px; }
-        .self-check-section {
-            margin-top: 40px;
-            background: linear-gradient(135deg, rgba(62,184,168,0.06) 0%, rgba(17,34,64,0.8) 100%);
-            border: 1px solid rgba(62,184,168,0.25);
-            border-radius: 12px;
-            padding: 28px;
-        }
-        .self-check-header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
-        .self-check-header h2 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--teal); }
-        .self-check-sub {
-            color: var(--muted);
-            font-size: 0.88rem;
-            margin-bottom: 24px;
-            padding-bottom: 16px;
-            border-bottom: 1px solid rgba(62,184,168,0.15);
-        }
-        .quiz-card {
-            background: var(--navy-card);
-            border: 1px solid rgba(62,184,168,0.12);
-            border-radius: 10px;
-            padding: 20px 22px;
-            margin-bottom: 16px;
-        }
-        .quiz-q { font-size: 0.95rem; color: var(--ice); line-height: 1.6; margin-bottom: 14px; font-weight: 500; }
-        .quiz-opts { display: flex; flex-direction: column; gap: 8px; }
-        .quiz-opt {
-            padding: 10px 14px;
-            border: 1px solid rgba(201,168,76,0.2);
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 0.88rem;
-            color: var(--ice);
-            background: rgba(255,255,255,0.02);
-            transition: all 0.18s ease;
-            line-height: 1.5;
-        }
-        .quiz-opt:hover:not(.locked) { border-color: var(--gold); background: rgba(201,168,76,0.07); color: var(--white); }
-        .quiz-opt.correct { border-color: var(--green); background: rgba(76,175,125,0.12); color: var(--white); }
-        .quiz-opt.incorrect { border-color: var(--red); background: rgba(224,87,87,0.1); color: var(--muted); text-decoration: line-through; }
-        .quiz-opt.locked { cursor: default; }
-        .quiz-feedback { display: none; margin-top: 12px; padding: 10px 14px; border-radius: 6px; font-size: 0.85rem; line-height: 1.55; }
-        .quiz-feedback.show { display: block; }
-        .quiz-feedback.correct-fb { background: rgba(76,175,125,0.1); border-left: 3px solid var(--green); color: #a8e6cf; }
-        .quiz-feedback.incorrect-fb { background: rgba(224,87,87,0.08); border-left: 3px solid var(--red); color: #f5a8a8; }
-        .score-bar { display: flex; align-items: center; gap: 10px; margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(62,184,168,0.15); }
-        .score-label { font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--muted); letter-spacing: 0.08em; }
-        .score-badge { font-family: 'DM Mono', monospace; font-size: 0.8rem; color: var(--teal); background: rgba(62,184,168,0.1); border: 1px solid rgba(62,184,168,0.3); border-radius: 20px; padding: 3px 12px; }
-        .reset-btn { margin-left: auto; font-family: 'DM Mono', monospace; font-size: 0.73rem; letter-spacing: 0.06em; color: var(--muted); background: transparent; border: 1px solid rgba(168,184,204,0.25); border-radius: 4px; padding: 4px 12px; cursor: pointer; transition: all 0.18s; }
-        .reset-btn:hover { color: var(--ice); border-color: var(--muted); }
-        @media (max-width: 600px) {
-            .tabs { gap: 6px; }
-            .tab-link { font-size: 0.73rem; padding: 8px 14px; }
-            .problem-card { padding: 18px; }
-            .self-check-section { padding: 20px 16px; }
-        }
-
-        .application-jump { display: inline-block; color: var(--gold-light); margin-bottom: 18px; font-size: 0.9rem; }
-        .application-practice .quiz-opt { display: block; width: 100%; text-align: left; font: inherit; font-size: 0.9rem; min-height: 44px; }
-        .application-practice .quiz-opt.incorrect { text-decoration: none; }
-        .application-practice .quiz-feedback { display: block; white-space: pre-line; }
-        .application-practice .quiz-feedback:empty { margin: 0; padding: 0; }
-        .application-practice .score-bar { flex-wrap: wrap; margin: 0 0 20px; padding: 0; border: 0; }
-        .application-practice .reset-btn { min-height: 44px; }
-        .application-jump:focus-visible,
-        .application-practice :focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BUS210 Finance Exam Review · Fall 2026</title>
+<link rel="stylesheet" href="assets/notebook.css">
 </head>
-<body>
-<div class="page-wrap">
-
-    <div class="hero">
-        <div class="hero-eyebrow">Endicott College · BUS210 · Introduction to Finance</div>
-        <h1>☀️ Final Exam Review</h1>
-        <p>The first problems will be done in-class with  Professor Evitts. Test yourself with the self-check questions at the bottom of each section.</p>
-    </div>
-
-    <div class="tabs">
-        <button class="tab-link active" onclick="openGroup(event,'TVM')">⏳ TVM</button>
-        <button class="tab-link" onclick="openGroup(event,'Bonds')">📜 Bonds</button>
-        <button class="tab-link" onclick="openGroup(event,'Equities')">📈 Equities</button>
-        <button class="tab-link" onclick="openGroup(event,'WACC')">💼 WACC</button>
-    </div>
-
-    <!-- ═══════════════ TVM (Ch. 4 & 5) ═══════════════ -->
-    <div id="TVM" class="tab-content" style="display:block;">
-        <a class="application-jump" href="#TVM-application-title">Jump to TVM Application Practice ↓</a>
-        <div class="section-label">📋 In-Class Problems · Ch. 4 &amp; 5</div>
-
-        <div class="problem-card">
-            <h3>TVM #1: Retirement Savings</h3>
-            <p><strong>The Question:</strong> You are 35 years old and starting to plan for retirement. You have $10,000 to roll over from an old job and you plan to add $500 every month. If you earn an 8.00% return, how much will you have in 30 years?</p>
-            <strong>Problem Data:</strong>
-            <ul>
-                <li>Current Starting Amount (PV): $10,000</li>
-                <li>Monthly Savings (PMT): $500</li>
-                <li>Annual Interest Rate: 8.00%</li>
-                <li>Time: 30 years</li>
-                <li>Compounding: Monthly</li>
-            </ul>
-        </div>
-
-        <div class="problem-card">
-            <h3>TVM #2: Car Loan Monthly Payment</h3>
-            <p><strong>The Question:</strong> You bought a new car for $25,000. You are paying it off over 5 years with an 8.00% APR. What is your monthly payment?</p>
-            <strong>Problem Data:</strong>
-            <ul>
-                <li>Loan Amount (PV): $25,000</li>
-                <li>Annual Rate (APR): 8.00%</li>
-                <li>Term: 5 Years (60 months)</li>
-                <li>Compounding: Monthly</li>
-            </ul>
-        </div>
-
-        <div class="problem-card">
-            <h3>TVM #3: Calculating Time (n)</h3>
-            <p><strong>The Question:</strong> How long does it take $5,000 to grow to $10,000 at a 9.00% annual APR?</p>
-            <strong>Problem Data:</strong>
-            <ul>
-                <li>Starting Amount (PV): $5,000</li>
-                <li>Ending Amount (FV): $10,000</li>
-                <li>Annual Rate (I/Y): 9.00%</li>
-                <li>Compounding: Annual</li>
-            </ul>
-        </div>
-
-        <div class="self-check-section">
-            <div class="self-check-header"><span style="font-size:1.5rem;">🧠</span><h2>Self-Check: Go Further</h2></div>
-            <p class="self-check-sub">Finished the class problems? Try these on your own — Ch. 4 &amp; 5 concepts. Click any answer for instant feedback.</p>
-
-            <div class="quiz-card" id="tvm-q1">
-                <div class="quiz-q">1. 💰 You invest $3,000 today at 6% compounded annually. What is the future value after 8 years?</div>
-                <div class="quiz-opts">
-                    <div class="quiz-opt" onclick="answer('tvm-q1',this,false,'This is simple interest: $3,000 + ($3,000 × 0.06 × 8). With compounding you earn interest on your interest each year, so the result is higher.')">A. $4,440.00</div>
-                    <div class="quiz-opt" onclick="answer('tvm-q1',this,true,'Correct! FV = $3,000 × (1.06)^8 = $3,000 × 1.5938 = $4,781.53. Compounding grows your money faster than simple interest because each year\'s interest becomes part of the base.')">B. $4,781.53</div>
-                    <div class="quiz-opt" onclick="answer('tvm-q1',this,false,'Check your exponent. (1.06)^8 = 1.5938, not a larger number. Make sure you are raising 1.06 to the 8th power, not multiplying 1.06 by 8.')">C. $5,210.44</div>
-                    <div class="quiz-opt" onclick="answer('tvm-q1',this,false,'$6,000 would double your money, which requires roughly 12 years at 6%. For 8 years, try: $3,000 × (1.06)^8.')">D. $6,000.00</div>
-                </div>
-                <div class="quiz-feedback" id="tvm-q1-fb"></div>
-            </div>
-
-            <div class="quiz-card" id="tvm-q2">
-                <div class="quiz-q">2. 🏠 A mortgage lender offers a $180,000 loan at 7.20% APR for 30 years with monthly payments. Which Excel PMT formula is correct?</div>
-                <div class="quiz-opts">
-                    <div class="quiz-opt" onclick="answer('tvm-q2',this,false,'Using 7.20% as the rate treats it as an annual period — but payments are monthly. You must divide the rate by 12 and multiply nper by 12.')">A. =PMT(7.20%, 30, -180000, 0)</div>
-                    <div class="quiz-opt" onclick="answer('tvm-q2',this,false,'nper=360 is right, but rate must be the monthly rate: 7.20%/12 = 0.60%. Entering 7.20% with monthly periods wildly overstates the interest charge.')">B. =PMT(7.20%, 360, -180000, 0)</div>
-                    <div class="quiz-opt" onclick="answer('tvm-q2',this,true,'Correct! =PMT(7.20%/12, 30*12, -180000, 0) → rate = 0.60%/month, nper = 360 months, pv = -$180,000, fv = 0. This gives a monthly payment of about $1,222.72.')">C. =PMT(7.20%/12, 30*12, -180000, 0)</div>
-                    <div class="quiz-opt" onclick="answer('tvm-q2',this,false,'This formula has pv and fv swapped and uses the wrong rate. PV is the loan amount (negative, entered as cash received), and FV is 0 because the loan is fully paid off.')">D. =PMT(7.20%/12, 30*12, 0, 180000)</div>
-                </div>
-                <div class="quiz-feedback" id="tvm-q2-fb"></div>
-            </div>
-
-            <div class="quiz-card" id="tvm-q3">
-                <div class="quiz-q">3. 🏡 You need $20,000 in 6 years for a house down payment. The account earns 4.5% compounded annually. How much must you deposit today?</div>
-                <div class="quiz-opts">
-                    <div class="quiz-opt" onclick="answer('tvm-q3',this,false,'$14,667 applies simple interest. Use the compound present value formula: PV = FV / (1 + r)^n.')">A. $14,667.00</div>
-                    <div class="quiz-opt" onclick="answer('tvm-q3',this,false,'Close, but recheck. (1.045)^6 = 1.3023. PV = $20,000 / 1.3023. Try recalculating.')">B. $16,250.00</div>
-                    <div class="quiz-opt" onclick="answer('tvm-q3',this,true,'Correct! PV = $20,000 / (1.045)^6 = $20,000 / 1.3023 = $15,357.13. Deposit that today and it grows to exactly $20,000 in 6 years.')">C. $15,357.13</div>
-                    <div class="quiz-opt" onclick="answer('tvm-q3',this,false,'Too low. At 4.5% for 6 years the growth factor is only about 1.30, not 2.0. Recalculate: $20,000 / (1.045)^6.')">D. $10,000.00</div>
-                </div>
-                <div class="quiz-feedback" id="tvm-q3-fb"></div>
-            </div>
-
-            <div class="quiz-card" id="tvm-q4">
-                <div class="quiz-q">4. 📉 Which statement best describes the relationship between present value and the discount rate?</div>
-                <div class="quiz-opts">
-                    <div class="quiz-opt" onclick="answer('tvm-q4',this,false,'Backwards. In PV = FV / (1+r)^n, a higher r makes the denominator larger, which makes PV smaller.')">A. As the discount rate increases, present value increases</div>
-                    <div class="quiz-opt" onclick="answer('tvm-q4',this,true,'Correct! PV and the discount rate are inversely related. A higher rate means future cash flows are worth less today — you could earn more elsewhere, so you pay less for future money.')">B. As the discount rate increases, present value decreases</div>
-                    <div class="quiz-opt" onclick="answer('tvm-q4',this,false,'The discount rate is one of the most powerful drivers of present value. Even small changes in the rate can produce large swings in PV, especially over long time horizons.')">C. The discount rate has no effect on present value</div>
-                    <div class="quiz-opt" onclick="answer('tvm-q4',this,false,'The relationship is always inverse and does not depend on the time period. Higher rate always means lower PV.')">D. The relationship depends on the time period</div>
-                </div>
-                <div class="quiz-feedback" id="tvm-q4-fb"></div>
-            </div>
-
-            <div class="quiz-card" id="tvm-q5">
-                <div class="quiz-q">5. ⏱️ How long does it take $8,000 to grow to $12,000 at a 5% annual interest rate? (Use Excel's NPER function to solve.)</div>
-                <div class="quiz-opts">
-                    <div class="quiz-opt" onclick="answer('tvm-q5',this,false,'At 5% money doubles in roughly 14 years. A 50% gain ($8k to $12k) takes less time than that. Try in Excel: =NPER(5%, 0, -8000, 12000)')">A. 5.27 years</div>
-                    <div class="quiz-opt" onclick="answer('tvm-q5',this,true,'Correct! =NPER(5%, 0, -8000, 12000) = 8.31 years. PV is entered as negative (cash out) and FV as positive (cash in). You can also calculate directly: =LN(12000/8000)/LN(1.05).')">B. 8.31 years</div>
-                    <div class="quiz-opt" onclick="answer('tvm-q5',this,false,'Too long. A 50% gain at 5% takes about 8 years. Try in Excel: =NPER(5%, 0, -8000, 12000).')">C. 10.47 years</div>
-                    <div class="quiz-opt" onclick="answer('tvm-q5',this,false,'14 years would nearly double your money. You only need a 50% increase, which takes about 8 years at 5%.')">D. 14.21 years</div>
-                </div>
-                <div class="quiz-feedback" id="tvm-q5-fb"></div>
-            </div>
-
-            <div class="quiz-card" id="tvm-q6">
-                <div class="quiz-q">6. 🔄 A lottery pays $5,000 per year for 10 years starting one year from today. The discount rate is 7%. What is the present value of this annuity?</div>
-                <div class="quiz-opts">
-                    <div class="quiz-opt" onclick="answer('tvm-q6',this,false,'$50,000 is the undiscounted total (10 × $5,000). You must discount future cash flows — money received later is worth less than money today.')">A. $50,000.00</div>
-                    <div class="quiz-opt" onclick="answer('tvm-q6',this,false,'Slightly off. In Excel: =PV(7%, 10, -5000, 0). The annuity factor for 7% / 10 years is 7.0236.')">B. $32,150.00</div>
-                    <div class="quiz-opt" onclick="answer('tvm-q6',this,true,'Correct! In Excel: =PV(7%, 10, -5000, 0) = $35,117.91. Rate = 7%, nper = 10, pmt = -$5,000 (cash received), fv = 0.')">C. $35,117.91</div>
-                    <div class="quiz-opt" onclick="answer('tvm-q6',this,false,'Too high. At 7% the annuity factor for 10 years is 7.0236. Multiply: $5,000 × 7.0236 = $35,117.91.')">D. $40,388.27</div>
-                </div>
-                <div class="quiz-feedback" id="tvm-q6-fb"></div>
-            </div>
-
-            <div class="quiz-card" id="tvm-q7">
-                <div class="quiz-q">7. 💳 You carry a $4,500 credit card balance at 18% APR (monthly compounding) and make no payments for 2 years. How much do you owe?</div>
-                <div class="quiz-opts">
-                    <div class="quiz-opt" onclick="answer('tvm-q7',this,false,'$6,120 applies simple interest: $4,500 × (1 + 0.18 × 2). Credit cards compound monthly, so the true amount is higher.')">A. $6,120.00</div>
-                    <div class="quiz-opt" onclick="answer('tvm-q7',this,true,'Correct! Monthly rate = 18%/12 = 1.5%, N = 24. FV = $4,500 × (1.015)^24 = $4,500 × 1.4295 = $6,432.81. This is why carrying a balance is so expensive.')">B. $6,432.81</div>
-                    <div class="quiz-opt" onclick="answer('tvm-q7',this,false,'Recheck your monthly rate. 18% APR / 12 = 1.5% per month. FV = $4,500 × (1.015)^24.')">C. $7,290.00</div>
-                    <div class="quiz-opt" onclick="answer('tvm-q7',this,false,'Too low. The monthly rate is 1.5% for 24 periods. Try: $4,500 × (1.015)^24.')">D. $5,400.00</div>
-                </div>
-                <div class="quiz-feedback" id="tvm-q7-fb"></div>
-            </div>
-
-            <div class="quiz-card" id="tvm-q8">
-                <div class="quiz-q">8. 🎓 You borrow $35,000 in student loans at 5.5% APR, repaid over 10 years with monthly payments. What is your monthly payment?</div>
-                <div class="quiz-opts">
-                    <div class="quiz-opt" onclick="answer('tvm-q8',this,false,'$291.67 simply divides the loan by 120 and ignores interest entirely. In Excel: =PMT(5.5%/12, 10*12, -35000, 0).')">A. $291.67</div>
-                    <div class="quiz-opt" onclick="answer('tvm-q8',this,false,'Close but not quite. Make sure your rate is monthly: 5.5%/12. In Excel: =PMT(5.5%/12, 10*12, -35000, 0).')">B. $358.42</div>
-                    <div class="quiz-opt" onclick="answer('tvm-q8',this,true,'Correct! =PMT(5.5%/12, 10*12, -35000, 0) = $379.84. Rate = 5.5%/12 per month, nper = 120 months, pv = -$35,000. Over 10 years you repay about $45,581 — that is $10,581 in total interest.')">C. $379.84</div>
-                    <div class="quiz-opt" onclick="answer('tvm-q8',this,false,'Too high. In Excel: =PMT(5.5%/12, 10*12, -35000, 0). Make sure rate = 5.5%/12 and nper = 120.')">D. $412.55</div>
-                </div>
-                <div class="quiz-feedback" id="tvm-q8-fb"></div>
-            </div>
-
-            <div class="quiz-card" id="tvm-q9">
-                <div class="quiz-q">9. 🏦 Which account earns the MOST interest in one year on a $10,000 deposit, all else equal?</div>
-                <div class="quiz-opts">
-                    <div class="quiz-opt" onclick="answer('tvm-q9',this,false,'Annual compounding adds interest only once per year — the least frequent of these options. More frequent compounding always earns more.')">A. 6% compounded annually</div>
-                    <div class="quiz-opt" onclick="answer('tvm-q9',this,false,'Quarterly beats annual (4x per year vs. 1x), but there are still more frequent options here.')">B. 6% compounded quarterly</div>
-                    <div class="quiz-opt" onclick="answer('tvm-q9',this,false,'Monthly compounding (12x per year) beats quarterly, but daily compounding is even more frequent.')">C. 6% compounded monthly</div>
-                    <div class="quiz-opt" onclick="answer('tvm-q9',this,true,'Correct! More frequent compounding always produces a higher effective annual rate (EAR). Daily compounding gives EAR = (1 + 0.06/365)^365 - 1 = 6.183%, the highest of the four. The more often interest is added to the balance, the more interest you earn on your interest.')">D. 6% compounded daily</div>
-                </div>
-                <div class="quiz-feedback" id="tvm-q9-fb"></div>
-            </div>
-
-            <div class="quiz-card" id="tvm-q10">
-                <div class="quiz-q">10. ♾️ A perpetuity pays $800 per year forever, starting one year from now. If the discount rate is 8%, what is the present value?</div>
-                <div class="quiz-opts">
-                    <div class="quiz-opt" onclick="answer('tvm-q10',this,false,'$6,400 would be correct for a cash flow of $512 (8% of $6,400). Check: PV = C / r = $800 / 0.08.')">A. $6,400.00</div>
-                    <div class="quiz-opt" onclick="answer('tvm-q10',this,true,'Correct! PV of a perpetuity = C / r = $800 / 0.08 = $10,000. Even though payments go on forever, the present value converges to a finite number because distant payments are discounted to near-zero.')">B. $10,000.00</div>
-                    <div class="quiz-opt" onclick="answer('tvm-q10',this,false,'$16,000 implies a 5% rate ($800 / 0.05). The rate here is 8%, so PV = $800 / 0.08 = $10,000.')">C. $16,000.00</div>
-                    <div class="quiz-opt" onclick="answer('tvm-q10',this,false,'A perpetuity has infinite payments but a FINITE present value. The formula is simply C / r. Discounting shrinks those far-future payments to nearly nothing.')">D. Infinite — it pays forever, so PV is infinite</div>
-                </div>
-                <div class="quiz-feedback" id="tvm-q10-fb"></div>
-            </div>
-
-            <div class="score-bar">
-                <span class="score-label">YOUR SCORE</span>
-                <span class="score-badge" id="tvm-score">0 / 10</span>
-                <button class="reset-btn" onclick="resetSection('tvm',10)">↺ Reset</button>
-            </div>
-        </div>
-        <section class="self-check-section application-practice" id="TVM-application" aria-labelledby="TVM-application-title">
-            <div class="self-check-header">
-                <h2 id="TVM-application-title" tabindex="-1">TVM Application Practice</h2>
-            </div>
-            <p class="self-check-sub">Choose one answer per question for immediate feedback. Reset the set to try again.</p>
-            <noscript><p>Enable JavaScript to answer the practice questions and see feedback.</p></noscript>
-        </section>
-    </div><!-- end TVM -->
-
-    <!-- ═══════════════ BONDS (Ch. 7) ═══════════════ -->
-    <div id="Bonds" class="tab-content">
-        <a class="application-jump" href="#Bonds-application-title">Jump to Bonds Application Practice ↓</a>
-        <div class="section-label">📋 In-Class Problems · Ch. 7</div>
-
-        <div class="problem-card">
-            <h3>Bond #1: Zero-Coupon Bond</h3>
-            <p><strong>The Question:</strong> Calculate the dollar bond value of a zero-coupon bond that matures in 10 years if the market interest rate is 7.50%.</p>
-            <ul>
-                <li>Years to Maturity: 10</li>
-                <li>Market Rate: 0.00%</li>
-                <li>Compounding: Semiannual</li>
-                <li>Par Value: $1,000</li>
-            </ul>
-        </div>
-
-        <div class="problem-card">
-            <h3>Bond #2: Coupon Bond and Total Return</h3>
-            <p><strong>The Question:</strong> A 15-year bond with semi-annual coupon payments and a 6.00% coupon rate is currently valued at $1,000.</p>
-            <ul>
-                <li>What is the initial yield on the bond?</li>
-                <li>After receiving the first coupon payment, you sell the bond at a yield of 5.00%. What is the price?</li>
-                <li>Calculate the capital gain, interest earned, total dollar return, and total percentage return.</li>
-            </ul>
-            <strong>Problem Data:</strong>
-            <ul>
-                <li>Coupon Rate: 6.00% · Par: $1,000 · Term: 15 years · Semiannual</li>
-            </ul>
-        </div>
-
-        <div class="problem-card">
-            <h3>Bond #3: Municipal Bond Yields &amp; Taxable Equivalent</h3>
-            <p><strong>The Question:</strong> A 4.50% coupon municipal bond has 15 years left to maturity and has a 5 year call. The bond price is 98.45%.</p>
-            <strong>Your Tasks:</strong>
-            <ul>
-                <li>Compute the bond's current yield and YTM.</li>
-                <li>Compute the taxable equivalent yield (36% tax bracket).</li>
-                <li>Compute the yield to call (YTC).</li>
-            </ul>
-        </div>
-
-        <div class="self-check-section">
-            <div class="self-check-header"><span style="font-size:1.5rem;">🧠</span><h2>Self-Check: Go Further</h2></div>
-            <p class="self-check-sub">Finished the class problems? Try these on your own — Ch. 7 concepts. Click any answer for instant feedback.</p>
-
-            <div class="quiz-card" id="bond-q1">
-                <div class="quiz-q">1. 📜 A bond has a 5% coupon rate and is priced above par (at a premium). Which statement about its YTM is true?</div>
-                <div class="quiz-opts">
-                    <div class="quiz-opt" onclick="answer('bond-q1',this,false,'When a bond trades at a premium, investors are paying MORE than par. This drives the effective yield DOWN, not up.')">A. YTM is greater than the coupon rate</div>
-                    <div class="quiz-opt" onclick="answer('bond-q1',this,false,'YTM equals the coupon rate only when the bond trades exactly at par. Any premium or discount changes this.')">B. YTM equals the coupon rate</div>
-                    <div class="quiz-opt" onclick="answer('bond-q1',this,true,'Correct! A bond at a premium has a YTM below its coupon rate. The investor pays extra upfront, reducing the effective yield. Price and yield always move in opposite directions.')">C. YTM is less than the coupon rate</div>
-                    <div class="quiz-opt" onclick="answer('bond-q1',this,false,'The premium/discount vs. YTM relationship is definitive. Premium always means YTM is below the coupon rate.')">D. The relationship cannot be determined</div>
-                </div>
-                <div class="quiz-feedback" id="bond-q1-fb"></div>
-            </div>
-
-            <div class="quiz-card" id="bond-q2">
-                <div class="quiz-q">2. 📉 A bond has a $1,000 par value, a 7% annual coupon, and 5 years to maturity. If market interest rates rise to 9%, what happens to the bond's price?</div>
-                <div class="quiz-opts">
-                    <div class="quiz-opt" onclick="answer('bond-q2',this,false,'Bond prices and interest rates move in OPPOSITE directions. When rates rise above the coupon rate, the bond becomes less attractive and its price falls.')">A. The price rises above $1,000</div>
-                    <div class="quiz-opt" onclick="answer('bond-q2',this,false,'The price stays at par only when market rate = coupon rate. Since the market rate (9%) exceeds the coupon (7%), this bond must sell at a discount.')">B. The price stays at $1,000</div>
-                    <div class="quiz-opt" onclick="answer('bond-q2',this,true,'Correct! When market rates exceed the coupon rate, the bond trades at a discount. Discounting the cash flows at 9% gives a price of about $922.21 — below the $1,000 par value.')">C. The price falls below $1,000 to about $922</div>
-                    <div class="quiz-opt" onclick="answer('bond-q2',this,false,'Bond price changes are perfectly predictable from the rate/coupon relationship. When rates rise, prices fall.')">D. The price change is unpredictable</div>
-                </div>
-                <div class="quiz-feedback" id="bond-q2-fb"></div>
-            </div>
-
-            <div class="quiz-card" id="bond-q3">
-                <div class="quiz-q">3. 🏛️ An investor in the 32% tax bracket is comparing a municipal bond yielding 4.2% to a corporate bond. What taxable equivalent yield (TEY) makes them equal?</div>
-                <div class="quiz-opts">
-                    <div class="quiz-opt" onclick="answer('bond-q3',this,false,'4.20% is the raw muni yield — you have not yet applied the tax benefit. Use: TEY = Muni yield / (1 - tax rate).')">A. 4.20%</div>
-                    <div class="quiz-opt" onclick="answer('bond-q3',this,false,'Check your denominator. (1 - 0.32) = 0.68. TEY = 4.2% / 0.68. Try recalculating.')">B. 5.54%</div>
-                    <div class="quiz-opt" onclick="answer('bond-q3',this,true,'Correct! TEY = 4.2% / (1 - 0.32) = 4.2% / 0.68 = 6.18%. A corporate bond must yield at least 6.18% before tax to beat this muni for a 32% bracket investor.')">C. 6.18%</div>
-                    <div class="quiz-opt" onclick="answer('bond-q3',this,false,'Too high. The denominator is (1 - 0.32) = 0.68. Recalculate: 4.2% / 0.68 = 6.18%.')">D. 7.50%</div>
-                </div>
-                <div class="quiz-feedback" id="bond-q3-fb"></div>
-            </div>
-
-            <div class="quiz-card" id="bond-q4">
-                <div class="quiz-q">4. ⚖️ A bond has a $1,000 par value, an 8% annual coupon, and is priced at $950. What is the current yield?</div>
-                <div class="quiz-opts">
-                    <div class="quiz-opt" onclick="answer('bond-q4',this,false,'8.00% is the coupon rate, not the current yield. Current yield uses the actual market price: Annual Coupon / Current Price.')">A. 8.00%</div>
-                    <div class="quiz-opt" onclick="answer('bond-q4',this,true,'Correct! Current Yield = $80 / $950 = 8.42%. Because the bond trades at a discount, the current yield exceeds the coupon rate.')">B. 8.42%</div>
-                    <div class="quiz-opt" onclick="answer('bond-q4',this,false,'Check the formula. Annual coupon = $1,000 × 8% = $80. Current yield = $80 / $950 = 8.42%.')">C. 9.50%</div>
-                    <div class="quiz-opt" onclick="answer('bond-q4',this,false,'7.60% would come from dividing by a price above par. The current price is $950, below par.')">D. 7.60%</div>
-                </div>
-                <div class="quiz-feedback" id="bond-q4-fb"></div>
-            </div>
-
-            <div class="quiz-card" id="bond-q5">
-                <div class="quiz-q">5. 🔑 What is the key difference between current yield and yield to maturity (YTM)?</div>
-                <div class="quiz-opts">
-                    <div class="quiz-opt" onclick="answer('bond-q5',this,false,'They are equal only when the bond trades at par. Premium or discount pricing causes them to diverge.')">A. They are always equal</div>
-                    <div class="quiz-opt" onclick="answer('bond-q5',this,false,'Current yield uses the actual market price (Annual Coupon / Price), not just the coupon rate.')">B. Current yield is based solely on the coupon rate</div>
-                    <div class="quiz-opt" onclick="answer('bond-q5',this,true,'Correct! Current yield = Annual Coupon / Price — it only measures current income. YTM accounts for all coupon payments, the return of principal at maturity, AND any capital gain or loss from buying at a premium or discount. YTM is the more complete measure.')">C. YTM accounts for all future cash flows including principal; current yield only measures annual income relative to price</div>
-                    <div class="quiz-opt" onclick="answer('bond-q5',this,false,'YTM is actually the more complex measure — it incorporates the time value of money and all cash flows to maturity.')">D. YTM is simpler and ignores the time value of money</div>
-                </div>
-                <div class="quiz-feedback" id="bond-q5-fb"></div>
-            </div>
-
-            <div class="quiz-card" id="bond-q6">
-                <div class="quiz-q">6. 🎯 A zero-coupon bond has a $1,000 par value, matures in 5 years, and has a YTM of 6% with semiannual compounding. What is its price today?</div>
-                <div class="quiz-opts">
-                    <div class="quiz-opt" onclick="answer('bond-q6',this,false,'$747.26 uses annual compounding: =PV(6%, 5, 0, -1000). For semiannual compounding, divide the rate by 2 and double the periods.')">A. $747.26</div>
-                    <div class="quiz-opt" onclick="answer('bond-q6',this,true,'Correct! Semiannual: =PV(6%/2, 5*2, 0, -1000) = $744.09. Rate = 3%/period, nper = 10 periods, pmt = 0 (no coupons), fv = -$1,000.')">B. $744.09</div>
-                    <div class="quiz-opt" onclick="answer('bond-q6',this,false,'$800 implies a lower rate. In Excel: =PV(6%/2, 5*2, 0, -1000) for semiannual compounding.')">C. $800.00</div>
-                    <div class="quiz-opt" onclick="answer('bond-q6',this,false,'Too low. The 6% YTM does not cut the price nearly in half over 5 years. Try: =PV(6%/2, 5*2, 0, -1000).')">D. $558.39</div>
-                </div>
-                <div class="quiz-feedback" id="bond-q6-fb"></div>
-            </div>
-
-            <div class="quiz-card" id="bond-q7">
-                <div class="quiz-q">7. 📆 A bond trades at a premium and can be called in 3 years at $1,050. Which yield measure is most important to an investor considering buying it?</div>
-                <div class="quiz-opts">
-                    <div class="quiz-opt" onclick="answer('bond-q7',this,false,'Current yield only captures annual income relative to price. It ignores the risk that the issuer calls the bond early and stops future coupon payments.')">A. Current yield, because it is the easiest to calculate</div>
-                    <div class="quiz-opt" onclick="answer('bond-q7',this,false,'YTM assumes the bond is held to maturity and never called. If the issuer calls early, you receive less than YTM predicts.')">B. YTM, because it accounts for all future cash flows</div>
-                    <div class="quiz-opt" onclick="answer('bond-q7',this,true,'Correct! Yield to call (YTC) is most relevant when a bond trades at a premium and early redemption is likely. Issuers call bonds when rates fall — right when reinvestment is hardest for you. Always compare YTM and YTC; whichever is lower is your worst-case yield.')">C. Yield to call (YTC), because the premium price signals early redemption is likely</div>
-                    <div class="quiz-opt" onclick="answer('bond-q7',this,false,'The coupon rate is fixed at issuance. It tells you nothing about current market attractiveness or call risk.')">D. Coupon rate, because it is fixed and predictable</div>
-                </div>
-                <div class="quiz-feedback" id="bond-q7-fb"></div>
-            </div>
-
-            <div class="quiz-card" id="bond-q8">
-                <div class="quiz-q">8. 📊 Two bonds have identical maturities and coupon rates but different credit ratings — one is AAA, the other is BB. Which has a higher YTM?</div>
-                <div class="quiz-opts">
-                    <div class="quiz-opt" onclick="answer('bond-q8',this,false,'AAA bonds have the highest credit quality and lowest default risk. Investors accept a lower yield in exchange for safety.')">A. The AAA bond, because higher quality means higher value</div>
-                    <div class="quiz-opt" onclick="answer('bond-q8',this,true,'Correct! The BB bond carries more default risk, so investors demand a higher yield (a credit spread) to compensate. This extra yield over safer bonds is the risk premium. Lower credit rating always means higher required yield.')">B. The BB bond, because investors demand a higher yield to compensate for default risk</div>
-                    <div class="quiz-opt" onclick="answer('bond-q8',this,false,'Credit ratings directly affect required yield. Identical coupon and maturity do not equalize YTMs when default risk differs.')">C. Both bonds have the same YTM since maturities and coupons are equal</div>
-                    <div class="quiz-opt" onclick="answer('bond-q8',this,false,'The credit quality / yield relationship is well established and consistent. Lower rating means higher required yield.')">D. It depends on prevailing interest rates</div>
-                </div>
-                <div class="quiz-feedback" id="bond-q8-fb"></div>
-            </div>
-
-            <div class="quiz-card" id="bond-q9">
-                <div class="quiz-q">9. 💱 You buy a 10-year, 5% annual coupon bond at par ($1,000). One year later market rates have fallen to 4% and you sell. Have you made a capital gain or a capital loss?</div>
-                <div class="quiz-opts">
-                    <div class="quiz-opt" onclick="answer('bond-q9',this,false,'When interest rates FALL, bond prices RISE. You bought at $1,000 and can now sell for more because your 5% coupon is now above the 4% market rate.')">A. A capital loss, because rates fell</div>
-                    <div class="quiz-opt" onclick="answer('bond-q9',this,true,'Correct! When market rates fall below the coupon rate, the bond trades at a premium. Your 5% coupon now looks better than the 4% market rate, so the price rises above $1,000. Selling higher than your purchase price is a capital gain.')">B. A capital gain, because the bond price rose as rates fell</div>
-                    <div class="quiz-opt" onclick="answer('bond-q9',this,false,'Market rates changed between when you bought and sold, so the price changed too. You did not sell at par.')">C. No gain or loss — you bought and sold at par</div>
-                    <div class="quiz-opt" onclick="answer('bond-q9',this,false,'The direction of the gain or loss is completely determined by which way rates moved. Rates fell, so prices rose, so you have a capital gain.')">D. Cannot be determined without knowing the exact selling price</div>
-                </div>
-                <div class="quiz-feedback" id="bond-q9-fb"></div>
-            </div>
-
-            <div class="quiz-card" id="bond-q10">
-                <div class="quiz-q">10. 📏 Why is a longer-maturity bond generally more price-sensitive to interest rate changes than a shorter-term bond?</div>
-                <div class="quiz-opts">
-                    <div class="quiz-opt" onclick="answer('bond-q10',this,false,'Longer-term bonds actually have HIGHER price sensitivity, not lower. More time to maturity means more exposure to rate changes.')">A. Longer-term bonds are less sensitive because more coupon payments cushion the effect</div>
-                    <div class="quiz-opt" onclick="answer('bond-q10',this,true,'Correct! With a longer maturity, more cash flows sit far in the future. Distant cash flows are discounted more heavily, so a change in the discount rate moves their present values by a larger percentage. This interest rate sensitivity is captured by the concept of duration.')">B. More distant cash flows are discounted more heavily, so a rate change moves their PV by a larger percentage</div>
-                    <div class="quiz-opt" onclick="answer('bond-q10',this,false,'Coupon size does affect sensitivity (lower coupon = higher duration), but it is not the primary reason maturity drives price sensitivity.')">C. Longer-term bonds have larger coupons that amplify rate sensitivity</div>
-                    <div class="quiz-opt" onclick="answer('bond-q10',this,false,'Price sensitivity is well understood and closely tied to maturity and duration. It is not random.')">D. Price sensitivity is random and unrelated to maturity</div>
-                </div>
-                <div class="quiz-feedback" id="bond-q10-fb"></div>
-            </div>
-
-            <div class="score-bar">
-                <span class="score-label">YOUR SCORE</span>
-                <span class="score-badge" id="bond-score">0 / 10</span>
-                <button class="reset-btn" onclick="resetSection('bond',10)">↺ Reset</button>
-            </div>
-        </div>
-        <section class="self-check-section application-practice" id="Bonds-application" aria-labelledby="Bonds-application-title">
-            <div class="self-check-header">
-                <h2 id="Bonds-application-title" tabindex="-1">Bonds Application Practice</h2>
-            </div>
-            <p class="self-check-sub">Choose one answer per question for immediate feedback. Reset the set to try again.</p>
-            <noscript><p>Enable JavaScript to answer the practice questions and see feedback.</p></noscript>
-        </section>
-    </div><!-- end Bonds -->
-
-    <!-- ═══════════════ EQUITIES (Ch. 8, 9, 10) ═══════════════ -->
-    <div id="Equities" class="tab-content">
-        <a class="application-jump" href="#Equities-application-title">Jump to Equity Application Practice ↓</a>
-        <div class="section-label">📋 In-Class Problems · Ch. 8, 9 &amp; 10</div>
-
-        <div class="problem-card">
-            <h3>Equity #1: Two-Stage Dividend Growth</h3>
-            <p><strong>The Question:</strong> A fast-growing firm recently paid a dividend of $0.50 per share. The dividend is expected to increase at 18.00% for the next 3 years. After that, growth will settle into a stable 10.00% rate indefinitely. If the required return is 12.00%, what is the stock's value today?</p>
-            <strong>Problem Data:</strong>
-            <ul>
-                <li>Recent Dividend (D0): $0.50</li>
-                <li>High Growth Rate (g1): 18.00% (for 3 years)</li>
-                <li>Stable Growth Rate (g2): 10.00% (forever after)</li>
-                <li>Discount Rate (r): 12.00%</li>
-            </ul>
-        </div>
-
-        <div class="problem-card">
-            <h3>Equity #2: Portfolio Beta &amp; CAPM</h3>
-            <p><strong>The Question:</strong> You have $30,000 to invest in Security A and Security B. You want your total portfolio to have a <strong>Beta of 1.60</strong>.</p>
-            <strong>Problem Data:</strong>
-            <ul>
-                <li><strong>Total Investment:</strong> $30,000</li>
-                <li><strong>Security A:</strong> Beta = 2.00, Price = $16.00</li>
-                <li><strong>Security B:</strong> Beta = 1.25, Price = $25.00</li>
-                <li><strong>Risk-Free Rate:</strong> 3.00% · <strong>Market Return:</strong> 12.00%</li>
-            </ul>
-        </div>
-
-        <div class="self-check-section">
-            <div class="self-check-header"><span style="font-size:1.5rem;">🧠</span><h2>Self-Check: Go Further</h2></div>
-            <p class="self-check-sub">Finished the class problems? Try these on your own — Ch. 8, 9 &amp; 10 concepts. Click any answer for instant feedback.</p>
-
-            <!-- Ch. 8 — Stock Valuation / DDM -->
-            <div class="quiz-card" id="eq-q1">
-                <div class="quiz-q">1. 🌱 (Ch. 8) A stock just paid a dividend of $2.00 (D0). Dividends grow at a constant 4% forever. The required return is 10%. What is the stock's price today using the Gordon Growth Model?</div>
-                <div class="quiz-opts">
-                    <div class="quiz-opt" onclick="answer('eq-q1',this,false,'$33.33 uses D0 instead of D1. The Gordon Growth Model always uses NEXT year\'s dividend: D1 = D0 × (1+g) = $2.00 × 1.04 = $2.08.')">A. $33.33</div>
-                    <div class="quiz-opt" onclick="answer('eq-q1',this,true,'Correct! D1 = $2.00 × 1.04 = $2.08. P0 = D1 / (r - g) = $2.08 / (0.10 - 0.04) = $2.08 / 0.06 = $34.67.')">B. $34.67</div>
-                    <div class="quiz-opt" onclick="answer('eq-q1',this,false,'Check your denominator. r - g = 10% - 4% = 6% = 0.06. Subtract the growth rate from the required return.')">C. $14.86</div>
-                    <div class="quiz-opt" onclick="answer('eq-q1',this,false,'Recalculate: D1 = $2.00 × 1.04 = $2.08. P0 = $2.08 / (0.10 - 0.04) = $2.08 / 0.06.')">D. $52.00</div>
-                </div>
-                <div class="quiz-feedback" id="eq-q1-fb"></div>
-            </div>
-
-            <div class="quiz-card" id="eq-q2">
-                <div class="quiz-q">2. 📊 (Ch. 8) In the Gordon Growth Model, what happens to the stock price if the growth rate (g) increases while the required return (r) stays constant?</div>
-                <div class="quiz-opts">
-                    <div class="quiz-opt" onclick="answer('eq-q2',this,false,'A higher g increases D1 AND shrinks the denominator (r - g). Both effects push the price UP, not down.')">A. The stock price decreases</div>
-                    <div class="quiz-opt" onclick="answer('eq-q2',this,true,'Correct! In P0 = D1 / (r - g), a higher g increases D1 and shrinks the denominator. Both effects raise the stock price. This explains why high-growth firms command high P/E ratios.')">B. The stock price increases</div>
-                    <div class="quiz-opt" onclick="answer('eq-q2',this,false,'Growth rate affects both the numerator and denominator. Any change in g has a meaningful and predictable effect on price.')">C. The stock price stays the same</div>
-                    <div class="quiz-opt" onclick="answer('eq-q2',this,false,'The DDM is a precise formula. A higher g unambiguously raises the stock price when r is held constant.')">D. The effect cannot be determined</div>
-                </div>
-                <div class="quiz-feedback" id="eq-q2-fb"></div>
-            </div>
-
-            <div class="quiz-card" id="eq-q3">
-                <div class="quiz-q">3. 🚫 (Ch. 8) The Gordon Growth Model breaks down when the growth rate (g) approaches or exceeds the required return (r). Why?</div>
-                <div class="quiz-opts">
-                    <div class="quiz-opt" onclick="answer('eq-q3',this,false,'Dividends can grow faster than inflation and the model still works — as long as g stays meaningfully below r. The issue is purely mathematical.')">A. Dividends can only grow as fast as inflation</div>
-                    <div class="quiz-opt" onclick="answer('eq-q3',this,false,'Timing of dividends is not the issue. The problem occurs in the denominator of the formula.')">B. The formula requires dividends to be paid immediately</div>
-                    <div class="quiz-opt" onclick="answer('eq-q3',this,true,'Correct! When g approaches r, the denominator (r - g) approaches zero, sending the calculated price toward infinity. No real stock is worth infinite money. The DDM only works when g is sustainably below r.')">C. The denominator (r - g) approaches zero, making the price explode toward infinity</div>
-                    <div class="quiz-opt" onclick="answer('eq-q3',this,false,'Requiring a constant g is a limitation, but the specific breakdown occurs when g is too close to r — not simply because growth is constant.')">D. The model requires a constant growth rate, which is unrealistic</div>
-                </div>
-                <div class="quiz-feedback" id="eq-q3-fb"></div>
-            </div>
-
-            <div class="quiz-card" id="eq-q4">
-                <div class="quiz-q">4. 💼 (Ch. 8) A company currently pays no dividend but is expected to start paying $3.00 per share at the end of year 4. After that, dividends grow at 5% forever. The required return is 12%. What is the stock worth today?</div>
-                <div class="quiz-opts">
-                    <div class="quiz-opt" onclick="answer('eq-q4',this,false,'$42.86 is the terminal value at year 3: P3 = D4/(r-g) = $3.00/0.07. You still need to discount it back 3 years to today.')">A. $42.86</div>
-                    <div class="quiz-opt" onclick="answer('eq-q4',this,false,'$27.24 incorrectly treats D4 as if it is at the END of a 4-year horizon, discounting back 4 years. Because $3.00 is the FIRST dividend (at year 4), the GGM terminal value is priced at year 3. Discount back 3 years.')">B. $27.24</div>
-                    <div class="quiz-opt" onclick="answer('eq-q4',this,true,'Correct! Step 1 — terminal value one period before the first dividend: P3 = D4/(r-g) = $3.00/0.07 = $42.857. Step 2 — discount back 3 years: P0 = $42.857/(1.12)^3 = $30.50. In Excel: =PV(12%, 3, 0, -(3/0.07)).')">C. $30.50</div>
-                    <div class="quiz-opt" onclick="answer('eq-q4',this,false,'$25.43 would require discounting back 4 periods instead of 3. The GGM prices the stream ONE period before the first dividend, which here is year 3, not year 4.')">D. $25.43</div>
-                </div>
-                <div class="quiz-feedback" id="eq-q4-fb"></div>
-            </div>
-
-            <!-- Ch. 9 — Beta, CAPM -->
-            <div class="quiz-card" id="eq-q5">
-                <div class="quiz-q">5. ⚡ (Ch. 9) A stock has a beta of 1.5. The risk-free rate is 3% and the expected market return is 11%. Using CAPM, what is the expected return?</div>
-                <div class="quiz-opts">
-                    <div class="quiz-opt" onclick="answer('eq-q5',this,false,'11% is just the market return. CAPM adjusts for the stock\'s beta: E(r) = Rf + Beta × (Rm - Rf).')">A. 11.00%</div>
-                    <div class="quiz-opt" onclick="answer('eq-q5',this,false,'Check your market risk premium. (Rm - Rf) = 11% - 3% = 8%. Multiply by beta and add the risk-free rate.')">B. 19.50%</div>
-                    <div class="quiz-opt" onclick="answer('eq-q5',this,true,'Correct! E(r) = 3% + 1.5 × (11% - 3%) = 3% + 12% = 15%. Beta > 1 means this stock is riskier than the market and demands a higher expected return.')">C. 15.00%</div>
-                    <div class="quiz-opt" onclick="answer('eq-q5',this,false,'16.5% = Beta × Rm = 1.5 × 11%. You must subtract the risk-free rate BEFORE multiplying by beta.')">D. 16.50%</div>
-                </div>
-                <div class="quiz-feedback" id="eq-q5-fb"></div>
-            </div>
-
-            <div class="quiz-card" id="eq-q6">
-                <div class="quiz-q">6. 🎯 (Ch. 9) A stock has a beta of 0.6. How would you describe it relative to the overall market?</div>
-                <div class="quiz-opts">
-                    <div class="quiz-opt" onclick="answer('eq-q6',this,false,'Beta greater than 1 means more volatile than the market. A beta of 0.6 is below 1.')">A. More volatile than the market</div>
-                    <div class="quiz-opt" onclick="answer('eq-q6',this,false,'Beta = 1 means the stock moves exactly with the market. A beta of 0.6 moves less than the market.')">B. Equally volatile as the market</div>
-                    <div class="quiz-opt" onclick="answer('eq-q6',this,true,'Correct! Beta of 0.6 means the stock moves about 60% as much as the market. If the market rises 10%, this stock is expected to rise about 6%. These are called defensive stocks — utilities and consumer staples are common examples.')">C. Less volatile than the market — a defensive stock</div>
-                    <div class="quiz-opt" onclick="answer('eq-q6',this,false,'A negative beta is extremely rare and means the stock moves opposite to the market. A beta of 0.6 is positive — just below-market volatility.')">D. Negatively correlated with the market</div>
-                </div>
-                <div class="quiz-feedback" id="eq-q6-fb"></div>
-            </div>
-
-            <div class="quiz-card" id="eq-q7">
-                <div class="quiz-q">7. 🏗️ (Ch. 9) You build a portfolio: 40% in Stock X (beta=2.0) and 60% in Stock Y (beta=0.5). What is the portfolio beta?</div>
-                <div class="quiz-opts">
-                    <div class="quiz-opt" onclick="answer('eq-q7',this,false,'1.25 averages the betas equally without using the portfolio weights. Portfolio beta is a WEIGHTED average: each beta is multiplied by its position\'s weight.')">A. 1.25</div>
-                    <div class="quiz-opt" onclick="answer('eq-q7',this,true,'Correct! Portfolio Beta = (0.40 × 2.0) + (0.60 × 0.5) = 0.80 + 0.30 = 1.10. Always weight each beta by its share of the total investment.')">B. 1.10</div>
-                    <div class="quiz-opt" onclick="answer('eq-q7',this,false,'2.50 sums the betas without weighting. Portfolio beta = (0.40 × 2.0) + (0.60 × 0.5).')">C. 2.50</div>
-                    <div class="quiz-opt" onclick="answer('eq-q7',this,false,'0.80 is only Stock X\'s contribution (0.40 × 2.0). You still need to add Stock Y\'s contribution: 0.60 × 0.5 = 0.30.')">D. 0.80</div>
-                </div>
-                <div class="quiz-feedback" id="eq-q7-fb"></div>
-            </div>
-
-            <!-- Ch. 10 — Diversification -->
-            <div class="quiz-card" id="eq-q8">
-                <div class="quiz-q">8. 🎲 (Ch. 10) Which type of risk can be eliminated through diversification?</div>
-                <div class="quiz-opts">
-                    <div class="quiz-opt" onclick="answer('eq-q8',this,false,'Systematic risk affects ALL assets simultaneously — recessions, rate changes, inflation. No amount of diversification removes market-wide forces.')">A. Systematic risk (market risk)</div>
-                    <div class="quiz-opt" onclick="answer('eq-q8',this,true,'Correct! Unsystematic (firm-specific) risk is unique to individual companies — a product recall, an executive scandal, a factory fire. When you hold many different stocks, good news for one offsets bad news for another, and these risks cancel out.')">B. Unsystematic risk (firm-specific risk)</div>
-                    <div class="quiz-opt" onclick="answer('eq-q8',this,false,'Interest rate risk is systematic — it affects all bonds and rate-sensitive assets at once. It cannot be diversified away.')">C. Interest rate risk</div>
-                    <div class="quiz-opt" onclick="answer('eq-q8',this,false,'Inflation risk is systematic — it broadly affects all assets. Holding more stocks does not protect you from rising prices.')">D. Inflation risk</div>
-                </div>
-                <div class="quiz-feedback" id="eq-q8-fb"></div>
-            </div>
-
-            <div class="quiz-card" id="eq-q9">
-                <div class="quiz-q">9. 📉 (Ch. 10) As you add more randomly selected stocks to a portfolio, what happens to total portfolio risk?</div>
-                <div class="quiz-opts">
-                    <div class="quiz-opt" onclick="answer('eq-q9',this,false,'Adding more stocks reduces risk initially as unsystematic risks cancel out. Total risk does not increase with diversification.')">A. Total risk increases because there are more positions to monitor</div>
-                    <div class="quiz-opt" onclick="answer('eq-q9',this,false,'Total risk does decline as you add stocks, but it cannot reach zero. Systematic (market) risk always remains no matter how many stocks you hold.')">B. Total risk decreases all the way to zero with enough stocks</div>
-                    <div class="quiz-opt" onclick="answer('eq-q9',this,true,'Correct! As you add stocks, unsystematic risk diversifies away and total risk falls. It levels off at the systematic risk floor — roughly once you hold 20-30 well-diversified stocks. Market risk tied to beta cannot be removed through diversification.')">C. Total risk decreases and levels off at the systematic risk floor — market risk cannot be diversified away</div>
-                    <div class="quiz-opt" onclick="answer('eq-q9',this,false,'The benefits of diversification are well established. Adding stocks reliably reduces unsystematic risk and lowers total portfolio volatility.')">D. Total risk stays constant because individual stock risks offset each other completely</div>
-                </div>
-                <div class="quiz-feedback" id="eq-q9-fb"></div>
-            </div>
-
-            <div class="quiz-card" id="eq-q10">
-                <div class="quiz-q">10. 🔗 (Ch. 10) Two assets have a correlation of -1.0. What does this mean for a portfolio holding both?</div>
-                <div class="quiz-opts">
-                    <div class="quiz-opt" onclick="answer('eq-q10',this,false,'Correlation of -1.0 means the assets move in perfectly OPPOSITE directions. Combining them REDUCES risk dramatically — it does not amplify it.')">A. The portfolio has maximum risk because the assets amplify each other</div>
-                    <div class="quiz-opt" onclick="answer('eq-q10',this,false,'Zero correlation means the assets are unrelated and provide partial diversification. A correlation of -1.0 is much stronger — perfect opposite movement.')">B. The assets are unrelated and provide no diversification benefit</div>
-                    <div class="quiz-opt" onclick="answer('eq-q10',this,true,'Correct! Perfect negative correlation (-1.0) is the ideal diversification scenario. At the right weights, the movements cancel out completely and portfolio risk can be reduced to zero. In practice, perfect -1.0 correlations are extremely rare in real markets.')">C. Portfolio risk can be reduced to zero at the right weights — perfect negative correlation is the best diversification scenario possible</div>
-                    <div class="quiz-opt" onclick="answer('eq-q10',this,false,'Assets with correlation of +1.0 always move together and provide no diversification benefit. Correlation of -1.0 is the opposite — they move in opposite directions.')">D. The assets always move together, offering no diversification benefit</div>
-                </div>
-                <div class="quiz-feedback" id="eq-q10-fb"></div>
-            </div>
-
-            <div class="score-bar">
-                <span class="score-label">YOUR SCORE</span>
-                <span class="score-badge" id="eq-score">0 / 10</span>
-                <button class="reset-btn" onclick="resetSection('eq',10)">↺ Reset</button>
-            </div>
-        </div>
-        <section class="self-check-section application-practice" id="Equities-application" aria-labelledby="Equities-application-title">
-            <div class="self-check-header">
-                <h2 id="Equities-application-title" tabindex="-1">Equity Application Practice</h2>
-            </div>
-            <p class="self-check-sub">Choose one answer per question for immediate feedback. Reset the set to try again.</p>
-            <noscript><p>Enable JavaScript to answer the practice questions and see feedback.</p></noscript>
-        </section>
-    </div><!-- end Equities -->
-
-    <!-- ═══════════════ WACC ═══════════════ -->
-    <div id="WACC" class="tab-content">
-        <a class="application-jump" href="#WACC-application-title">Jump to WACC Application Practice ↓</a>
-        <div class="section-label">📋 In-Class Problems · WACC</div>
-
-        <div class="problem-card">
-            <h3>WACC #1: Acquisition &amp; Perpetuity Valuation</h3>
-            <p><strong>The Question:</strong> Big Firm is considering buying Small Firm. The acquisition is expected to generate perpetual after-tax cash flows of $30,000 per year beginning next year. What is the Big Firm's WACC?  What is the most the firm can pay for the project today  and still earn its required return?</p>
-            <strong>Problem Data:</strong>
-            <ul>
-                <li>Annual Cash Flow (C): $30,000</li>
-                <li>Cost of Equity (Re): 15.00%</li>
-                <li>After-Tax Cost of Debt (Rd): 5.00%</li>
-                <li>Capital Structure: 30% Debt / 70% Equity</li>
-            </ul>
-        </div>
-
-        <div class="problem-card">
-            <h3>WACC #2: Cost of Equity (CAPM)</h3>
-            <p><strong>The Question:</strong> Based upon the information below, what is IBM Corp's cost of equity using retained earnings?</p>
-            <strong>Problem Data:</strong>
-            <ul>
-                <li>Market Price: $50.00</li>
-                <li>Beta: 1.15</li>
-                <li>Risk-Free Rate: 5.00%</li>
-                <li>Expected Market Return: 15.00%</li>
-            </ul>
-        </div>
-
-        <div class="problem-card">
-            <h3>WACC #3: Comprehensive Cost of Capital</h3>
-            <p><strong>The Question:</strong> A firm is analyzing its capital structure to determine its WACC. Calculate the cost of all capital types. Use the average of CAPM and CGM for the cost of common equity.</p>
-            <div class="sub-problem">
-                <strong>Part A: Cost of Debt</strong>
-                <p>20-year, 7.00% semiannual coupon bonds, par $1,000, currently sell for $1,050. Tax rate: 21.00%.</p>
-                <ul><li>Calculate the after-tax cost of debt.</li></ul>
-            </div>
-            <div class="sub-problem">
-                <strong>Part B: Cost of Preferred Stock</strong>
-                <p>Annual dividend $5.00, current price $52.00 per share.</p>
-                <ul><li>Calculate the cost of preferred stock (r<sub>p</sub>).</li></ul>
-            </div>
-            <div class="sub-problem">
-                <strong>Part C: Cost of Equity</strong>
-                <p>D1 = $3.00, price = $45.00, flotation costs = 7.00%, beta = 1.40, g = 5.00%, Rf = 4.00%, Rm = 10.00%.</p>
-                <ul><li>Calculate the cost of common stock with flotation costs. Average CAPM & CGM with flotation for final cost of equity. (r<sub>e</sub>).</li></ul>
-            </div>
-            <div class="sub-problem" style="border-left: 3px solid #e05757;">
-                <strong>Part D: The Final WACC</strong>
-                <p>Target capital structure: 25,000 Bonds, 250,000 Preferred Stock shares, 2,500,000 Common Equity shares outstanding (after issueing new shares).</p>
-                <ul><li><strong>Calculate the WACC.</strong></li></ul>
-            </div>
-        </div>
-        <section class="self-check-section application-practice" id="WACC-application" aria-labelledby="WACC-application-title">
-            <div class="self-check-header">
-                <h2 id="WACC-application-title" tabindex="-1">WACC Application Practice</h2>
-            </div>
-            <p class="self-check-sub">Choose one answer per question for immediate feedback. Reset the set to try again.</p>
-            <noscript><p>Enable JavaScript to answer the practice questions and see feedback.</p></noscript>
-        </section>
-    </div><!-- end WACC -->
-
-</div><!-- end page-wrap -->
-
-<script src="application-questions.js"></script>
-<script>
-    function openGroup(evt, groupName) {
-        document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
-        document.querySelectorAll('.tab-link').forEach(el => el.classList.remove('active'));
-        document.getElementById(groupName).style.display = 'block';
-        evt.currentTarget.classList.add('active');
-    }
-
-    function answer(cardId, clicked, isCorrect, explanation) {
-        const card = document.getElementById(cardId);
-        if (card.dataset.answered) return;
-        card.querySelectorAll('.quiz-opt').forEach(o => o.classList.add('locked'));
-        clicked.classList.add(isCorrect ? 'correct' : 'incorrect');
-        const fb = document.getElementById(cardId + '-fb');
-        fb.textContent = (isCorrect ? '✅ ' : '❌ ') + explanation;
-        fb.className = 'quiz-feedback show ' + (isCorrect ? 'correct-fb' : 'incorrect-fb');
-        card.dataset.answered = isCorrect ? 'correct' : 'incorrect';
-        updateScore(cardId.replace(/-q\d+$/, ''));
-    }
-
-    function updateScore(prefix) {
-        const map = { tvm: 'TVM', bond: 'Bonds', eq: 'Equities' };
-        const tab = document.getElementById(map[prefix]);
-        if (!tab) return;
-        const cards = tab.querySelectorAll('.quiz-card[id^="' + prefix + '"]');
-        let correct = 0;
-        cards.forEach(c => { if (c.dataset.answered === 'correct') correct++; });
-        const badge = document.getElementById(prefix + '-score');
-        if (badge) badge.textContent = correct + ' / ' + cards.length;
-    }
-
-    function resetSection(prefix, count) {
-        for (let i = 1; i <= count; i++) {
-            const card = document.getElementById(prefix + '-q' + i);
-            if (!card) continue;
-            delete card.dataset.answered;
-            card.querySelectorAll('.quiz-opt').forEach(o => o.className = 'quiz-opt');
-            const fb = document.getElementById(prefix + '-q' + i + '-fb');
-            if (fb) { fb.className = 'quiz-feedback'; fb.textContent = ''; }
-        }
-        const badge = document.getElementById(prefix + '-score');
-        if (badge) badge.textContent = '0 / ' + count;
-    }
-
-    function renderApplicationPractice(tab, questions) {
-        const section = document.getElementById(tab + '-application');
-        const heading = section.querySelector('h2');
-        const controls = document.createElement('div');
-        controls.className = 'score-bar';
-
-        const score = document.createElement('p');
-        score.className = 'score-badge';
-        const reset = document.createElement('button');
-        reset.type = 'button';
-        reset.className = 'reset-btn';
-        reset.textContent = 'Reset application practice';
-        controls.append(score, reset);
-        section.append(controls);
-
-        const attempts = new Map();
-        function showScore() {
-            const correct = [...attempts.values()].filter(Boolean).length;
-            score.textContent = correct + ' correct · ' + attempts.size + ' of ' + questions.length + ' answered';
-        }
-
-        const cards = questions.map(({ prompt, options, answer, explanation }, index) => {
-            const card = document.createElement('div');
-            card.className = 'quiz-card';
-            card.setAttribute('role', 'group');
-
-            const question = document.createElement('h3');
-            question.className = 'quiz-q';
-            question.id = section.id + '-q' + (index + 1);
-            question.textContent = (index + 1) + '. ' + prompt;
-            card.setAttribute('aria-labelledby', question.id);
-
-            const choices = document.createElement('div');
-            choices.className = 'quiz-opts';
-
-            const feedback = document.createElement('p');
-            feedback.className = 'quiz-feedback';
-            feedback.setAttribute('role', 'status');
-
-            const buttons = options.map(([label, misconception], choice) => {
-                const button = document.createElement('button');
-                button.type = 'button';
-                button.className = 'quiz-opt';
-                button.textContent = String.fromCharCode(65 + choice) + '. ' + label;
-                button.addEventListener('click', () => {
-                    if (attempts.has(index)) return;
-
-                    const correct = choice === answer;
-                    attempts.set(index, correct);
-                    buttons.forEach(option => {
-                        option.classList.add('locked');
-                        option.setAttribute('aria-disabled', 'true');
-                    });
-                    buttons[answer].classList.add('correct');
-                    if (!correct) button.classList.add('incorrect');
-                    feedback.classList.add(correct ? 'correct-fb' : 'incorrect-fb');
-                    const correctLabel = buttons[answer].textContent;
-                    feedback.textContent = correct
-                        ? 'Correct. ' + explanation
-                        : 'Incorrect. ' + misconception + '\nCorrect answer · ' + correctLabel + '\n' + explanation;
-                    showScore();
-                });
-                return button;
-            });
-
-            choices.append(...buttons);
-            card.append(question, choices, feedback);
-            section.append(card);
-            return { buttons, feedback };
-        });
-
-        reset.addEventListener('click', () => {
-            attempts.clear();
-            cards.forEach(({ buttons, feedback }) => {
-                buttons.forEach(button => {
-                    button.className = 'quiz-opt';
-                    button.removeAttribute('aria-disabled');
-                });
-                feedback.className = 'quiz-feedback';
-                feedback.textContent = '';
-            });
-            showScore();
-            heading.focus();
-        });
-        showScore();
-    }
-
-    Object.entries(applicationQuestions).forEach(([tab, questions]) => renderApplicationPractice(tab, questions));
-</script>
+<body id="top">
+<a class="skip" href="#notes">Skip to study notes</a>
+<header class="cover sheet">
+  <div class="cover-type">
+    <h1>BUS210 Finance Exam Review</h1>
+    <p>Fall 2026 · Study notes and practice problems</p>
+    <div class="cover-actions"><a href="#notes">Read study notes</a><a href="#problem-sets">Jump to problem sets <span aria-hidden="true">&nbsp;↓</span></a></div>
+  </div>
+  <div class="cover-doodle" aria-hidden="true"><span class="little-star">✧</span><span class="formula-card"><span>PV</span> ⇄ <span>FV</span></span><span class="large-star">✦</span></div>
+</header>
+<div class="layout">
+  <nav class="contents" aria-label="Notebook chapters">
+    <p>In this notebook</p>
+    <a href="#tvm"><span class="index-number" aria-hidden="true">01</span>TVM</a>
+<a href="#bonds"><span class="index-number" aria-hidden="true">02</span>Bonds</a>
+<a href="#equity"><span class="index-number" aria-hidden="true">03</span>Equity</a>
+<a href="#wacc"><span class="index-number" aria-hidden="true">04</span>WACC</a>
+    <a class="practice-jump" href="#problem-sets"><span class="practice-mark" aria-hidden="true">↓</span> Problem Sets</a>
+  </nav>
+  <main class="notes" id="notes" tabindex="-1">
+    <section class="chapter sheet" id="tvm" aria-labelledby="tvm-title">
+<header class="chapter-head"><p class="chapter-number">Chapters 4–5</p><h2 id="tvm-title">Time Value of Money</h2><span class="chapter-doodle" aria-hidden="true">✧</span></header>
+<article class="entry" id="page-1"><h3 class="entry-title">Overview</h3><div class="table-frame"><table class="two-column">
+<thead>
+<tr>
+<th scope="col">If you need to…</th>
+<th scope="col">Start with…</th>
+</tr>
+</thead>
+<tbody><tr>
+<th scope="row">Compare money received or paid on different dates</th>
+<td data-label="Start with…">Time value of money</td>
+</tr>
+<tr>
+<th scope="row">Price a loan that trades as a security or find its yield</th>
+<td data-label="Start with…">Bond valuation</td>
+</tr>
+<tr>
+<th scope="row">Estimate a share price or judge whether a return compensates for risk</th>
+<td data-label="Start with…">Equity valuation, risk, and return</td>
+</tr>
+<tr>
+<th scope="row">Decide whether a company project earns enough to justify its cost</th>
+<td data-label="Start with…">Weighted average cost of capital</td>
+</tr>
+</tbody></table></div>
+<p>Money available today can earn interest. <strong>Time value of money (TVM)</strong> lets you compare a payment today with payments later. Use it for decisions about savings, mortgages, leases, and payment offers.</p>
+<h4>Key terms</h4>
+<ul>
+<li><strong>Present value (PV)</strong> is what a future amount or series of payments is worth today. Moving a cash flow backward in time is <strong>discounting</strong>.</li>
+<li><strong>Future value (FV)</strong> is what an amount or series of payments will be worth at a later date. With <strong>compound interest</strong>, earlier interest earns interest too.</li>
+<li>An <strong>annuity</strong> is a fixed number of equal payments. An <strong>ordinary annuity</strong> pays at the end of each period. An <strong>annuity due</strong> pays at the beginning of the period.</li>
+<li>A <strong>perpetuity</strong> pays indefinitely. <strong>Principal</strong> is the amount borrowed or still owed. <strong>Amortization</strong> is the gradual repayment of that principal.</li>
+</ul>
+<aside class="margin-note"><p><strong>Memory Trick</strong> <mark>Compare cash flows at the same date.</mark></p></aside>
+</article>
+<article class="entry" id="page-2"><h3 class="entry-title">Time Value of Money Formulas</h3><h4>Set up and calculate</h4>
+<ol>
+<li><strong>Draw the timeline.</strong> Mark today as period 0 and place each cash flow on the date it occurs. Choose one date for the answer.</li>
+<li><strong>Match the rate to the period.</strong> Use <code>r</code> for the rate per period, <code>n</code> for the number of periods, and <code>cf</code> for periods per year. When a quoted annual percentage rate (<strong>APR</strong>) compounds on the same schedule as the cash flows, <code class="formula">r = APR/cf</code> and <code class="formula">n = years × cf</code>. The <strong>effective annual rate (EAR)</strong> measures actual annual growth after compounding. Use <code class="formula">EAR = (1+APR/cf)^cf − 1</code>, or <code class="formula">r = (1+EAR)^(1/cf) − 1</code> to work backward from EAR.</li>
+<li><strong>Choose the formula.</strong> Use opposite signs for money paid and money received. Label inputs in Excel, reference their cells in the final formula, and round only the displayed answer.</li>
+</ol>
+<div class="table-frame"><table class="two-column">
+<thead>
+<tr>
+<th scope="col">Cash-flow pattern</th>
+<th scope="col">Calculation</th>
+</tr>
+</thead>
+<tbody><tr>
+<th scope="row">One deposit or payment</th>
+<td data-label="Calculation"><code class="formula">FV = PV × (1+r)^n</code> or <code class="formula">PV = FV/(1+r)^n</code>. In Excel, use <code>FV</code> or <code>PV</code> with payment set to zero. Interest earned is <code class="formula">FV − PV</code>.</td>
+</tr>
+<tr>
+<th scope="row">One amount growing to a target</th>
+<td data-label="Calculation"><code class="formula">=RATE(nper,-pmt,PV,-FV)</code> finds the rate per period. <code class="formula">=NPER(rate,-pmt,PV,-FV)</code> finds the number of periods.</td>
+</tr>
+<tr>
+<th scope="row">For level cash payments that end after a fixed number of periods and pay at the end of the period</th>
+<td data-label="Calculation">Use <code class="formula">=PV(rate,nper,-payment,0,0)</code> or <code class="formula">=FV(rate,nper,-payment,0,0)</code> for an ordinary annuity. The ordinary-annuity formulas are <code class="formula">PV = C × [1−(1+r)^(-n)]/r</code> and <code class="formula">FV = C × [(1+r)^n−1]/r</code>, where <code>C</code> is each payment. For an annuity due only, set <code>type</code> to <code>1</code> for beginning-of-period payments.</td>
+</tr>
+<tr>
+<th scope="row">Uneven, delayed, or mixed payments</th>
+<td data-label="Calculation">Move each cash flow to the answer date and add.</td>
+</tr>
+<tr>
+<th scope="row">Level-payment loan</th>
+<td data-label="Calculation"><code class="formula">=-PMT(rate,nper,loan_amount,0,0)</code> gives the positive payment amount. Interest = beginning balance × rate. Principal repaid = payment amount − interest. Ending balance = beginning balance − principal repaid.</td>
+</tr>
+</tbody></table></div>
+<aside class="margin-note"><p><strong>Common Mistake</strong> <mark>Match the interest rate to the payment period.</mark></p></aside>
+</article>
+<article class="entry" id="page-3"><h3 class="entry-title">Time Value of Money Practice</h3><h4>Worked example from class</h4>
+<p>The Excel <code>Annuity Due</code> sheet compares five $100 payments at 8% per year.</p>
+<div class="table-frame"><table class="multi-column">
+<thead>
+<tr>
+<th scope="col">Annuity Type</th>
+<th scope="col">Excel formula</th>
+<th scope="col">Value today</th>
+</tr>
+</thead>
+<tbody><tr>
+<th scope="row">Ordinary Annuity</th>
+<td data-label="Excel formula"><code class="formula">=PV(8%,5,-100,0,0)</code></td>
+<td data-label="Value today"><mark class="answer">$399.27</mark></td>
+</tr>
+<tr>
+<th scope="row">Annuity Due</th>
+<td data-label="Excel formula"><code class="formula">=PV(8%,5,-100,0,1)</code></td>
+<td data-label="Value today"><mark class="answer">$431.21</mark></td>
+</tr>
+</tbody></table></div>
+<p>The second schedule is worth more today because every payment arrives a period earlier. This is the same timing question you face when comparing lease payments that start today with payments that start next month.</p>
+<h4>Summary</h4>
+<p>Compare cash flows at the same date and match the interest rate to the payment period. On a fixed-rate loan with equal payments, the interest portion falls as the balance falls. A longer term generally lowers each payment and raises total interest when the amount borrowed and rate are the same.</p>
+<h4>Revision questions</h4>
+<ol>
+<li>How would you convert a quoted APR and a term in years into the two inputs needed for monthly mortgage payments?</li>
+<li>If an ordinary annuity first pays at the end of year 4, at what date does its PV formula place the value? What do you do next to find today’s value?</li>
+<li>Why does changing Excel’s <code>type</code> from <code>0</code> to <code>1</code> increase the present value in the class example?</li>
+<li>How do you split a monthly loan payment into interest and principal? Which portion grows over time on a fixed-rate, level-payment loan?</li>
+</ol>
+<figure class="sketch" data-sketch="tvm-line">
+<figcaption>Cash-flow timeline</figcaption>
+<canvas width="700" height="170" role="img" aria-label="Cash flows move forward with compounding and backward with discounting" hidden></canvas>
+<pre class="diagram-source" aria-label="Cash flows move forward with compounding and backward with discounting">                          Compounding →
+Today    0 ─────── 1 ─────── 2 ─────── 3 ─────── 4   period
+                          ← Discounting</pre>
+</figure>
+
+<aside class="margin-note"><p><strong>Exam Tip</strong> <mark>Check when the first payment arrives.</mark></p></aside>
+</article></section>
+<section class="chapter sheet" id="bonds" aria-labelledby="bonds-title">
+<header class="chapter-head"><p class="chapter-number">Chapter 7</p><h2 id="bonds-title">Bonds</h2><span class="chapter-doodle" aria-hidden="true">✧</span></header>
+<article class="entry" id="page-4"><h3 class="entry-title">Bond Pricing</h3><p>A <strong>bond</strong> is a loan an investor makes to a company or government. Use bond valuation to judge a quoted price, compare borrowing costs, or estimate the return from selling before the loan comes due.</p>
+<h4>Key terms</h4>
+<ul>
+<li><strong>Face value</strong>, or <strong>par</strong>, is the principal scheduled to be repaid at <strong>maturity</strong>, when the borrowing term ends.</li>
+<li>A <strong>coupon</strong> is the interest payment. The <strong>coupon rate</strong> is annual coupon dollars as a percentage of par. <strong>Semiannual</strong> means twice a year.</li>
+<li>A bond trades at a <strong>premium</strong> above par or a <strong>discount</strong> below par. A <strong>credit spread</strong> is the extra yield over a comparable Treasury, reflecting risks such as default.</li>
+</ul>
+<h4>Price a fixed-rate bond</h4>
+<ol>
+<li>Calculate each coupon as <code class="formula">face value × annual coupon rate ÷ payments per year</code>. A zero-coupon bond has no interim payments.</li>
+<li>Multiply years remaining by payments per year to count the periods (NPER).</li>
+<li>Divide the quoted nominal annual yield by payments per year to get the periodic discount rate.</li>
+<li>Add the present value of the coupons to the present value of par. The last period includes both the final coupon and par. Just after a coupon date, use <code class="formula">=PV(rate_per_coupon,periods,-semi-annual coupon payment,-par_value,0)</code>.</li>
+</ol>
+<p>If given a price quote such as 97.5% of par, multiply it by face value to get dollars (97.5%*$1000= $975)</p>
+<p><strong>Worked example from class.</strong> A three-year bond has $1,000 par, a 5% coupon paid semiannually, and a 3% nominal annual yield. The annual coupon is $50, so each payment is $25. There are six periods at 1.5% each. <code class="formula">=PV(3%/2,3*2,-25,-1000,0)</code> gives <mark class="answer">$1,056.97</mark>. Its promised coupon rate is higher than the market yield, so its price is above par.</p>
+<figure class="sketch" data-sketch="bond-line">
+<figcaption>Bond cash flows</figcaption>
+<canvas width="700" height="170" role="img" aria-label="Six coupons of $25, with $1,000 of principal added in period 6" hidden></canvas>
+<pre class="diagram-source" aria-label="Six coupons of $25, with $1,000 of principal added in period 6">                 $25     $25     $25     $25     $25     $25 + $1,000
+                  ↓       ↓       ↓       ↓       ↓          ↓
+Coupon period     1 ───── 2 ───── 3 ───── 4 ───── 5 ──────── 6
+Today         0 ──┘</pre>
+</figure>
+
+<aside class="margin-note"><p><strong>Exam Tip</strong> <mark>The final cash flow includes coupon and par.</mark></p></aside>
+</article>
+<article class="entry" id="page-5"><h3 class="entry-title">Bond Yields and Returns</h3><h4>Pick the yield or return that answers the question</h4>
+<div class="table-frame"><table class="two-column">
+<thead>
+<tr>
+<th scope="col">Question</th>
+<th scope="col">Measure and calculation</th>
+</tr>
+</thead>
+<tbody><tr>
+<th scope="row">How much coupon income do I earn relative to today’s price?</th>
+<td data-label="Measure and calculation"><strong>Current yield</strong> = annual coupon dollars ÷ current price.</td>
+</tr>
+<tr>
+<th scope="row">What yield is implied by the price and promised payments through maturity?</th>
+<td data-label="Measure and calculation"><strong>Yield to maturity (YTM)</strong>. <code class="formula">=RATE(periods,coupon,-price,face_value)</code> returns the periodic yield <code>r</code>. Multiply by payments per year <code>m</code> for the nominal quote, or use <code class="formula">(1+r)^m−1</code> for the effective annual yield.</td>
+</tr>
+<tr>
+<th scope="row">What if the issuer redeems the bond early?</th>
+<td data-label="Measure and calculation"><strong>Yield to call (YTC)</strong> uses the periods to the call date and the call price in <code>RATE</code>. A conservative comparison uses the lowest yield across maturity and applicable call dates.</td>
+</tr>
+<tr>
+<th scope="row">What did I earn during the time I held it?</th>
+<td data-label="Measure and calculation"><strong>Holding-period return</strong> = <code class="formula">(coupons received + sale price − purchase price)/purchase price</code>. Use the remaining cash flows and market yield at the sale date to estimate the sale price.</td>
+</tr>
+</tbody></table></div>
+<h4>Apply the model to different bonds</h4>
+<ul>
+<li>For a corporate bond, estimated required yield = comparable Treasury yield + credit spread. When the required yield rises, a fixed-rate bond’s price falls. The promised coupon stays the same. Longer maturities and smaller coupons generally make prices more sensitive to a change in yield.</li>
+<li>To compare a fully tax-exempt municipal bond with a comparable taxable bond, use <code class="formula">taxable yield × (1−investor tax rate)</code> for the after-tax taxable yield. The taxable-equivalent municipal yield is <code class="formula">muni yield/(1−investor tax rate)</code>. The tax rate that puts the two yields on equal footing is <code class="formula">1−muni yield/taxable yield</code>.</li>
+</ul>
+<aside class="margin-note"><p><strong>Common Mistake</strong> <mark>Match nominal and periodic yields.</mark></p></aside>
+</article>
+<article class="entry" id="page-6"><h3 class="entry-title">Bond Practice</h3><h4>Summary</h4>
+<p>The coupon rate determines the cash payment. The market yield determines the discount rate used to price it. On a coupon date, coupon rate above YTM implies a premium, equality implies par, and coupon rate below YTM implies a discount.</p>
+<h4>Revision questions</h4>
+<ol>
+<li>Write out the six cash flows in the class example. Why is the sixth payment larger?</li>
+<li>If the price of an existing fixed-rate bond falls while the promised payments stay the same, what happens to current yield and YTM? Explain each.</li>
+<li>Which two <code>RATE</code> inputs change when you estimate yield to call from a maturity setup?</li>
+<li>How do you compare a taxable yield with a fully tax-exempt yield for an investor in a known tax bracket?</li>
+</ol>
+<figure class="sketch" data-sketch="bond-curve">
+<figcaption>Fixed-rate bond price and required yield</figcaption>
+<canvas width="700" height="170" role="img" aria-label="Bond price falls as required yield rises" hidden></canvas>
+<pre class="diagram-source" aria-label="Bond price falls as required yield rises">Bond price
+    ↑
+    │  ╲
+    │   ╲
+    │     ╲__
+    │        ╲___
+    │            ╲______
+    └─────────────────────→ Required yield</pre>
+</figure>
+
+<aside class="margin-note"><p><strong>Memory Trick</strong> <mark>Higher required yield, lower fixed-rate price.</mark></p></aside>
+</article></section>
+<section class="chapter sheet" id="equity" aria-labelledby="equity-title">
+<header class="chapter-head"><p class="chapter-number">Chapters 8–10</p><h2 id="equity-title">Equity</h2><span class="chapter-doodle" aria-hidden="true">✧</span></header>
+<article class="entry" id="page-7"><h3 class="entry-title">Equity Valuation</h3><p><strong>Equity</strong> is ownership in a company. A shareholder may receive <strong>dividends</strong>, or cash distributions, and may gain or lose money when selling. Valuation estimates what those future benefits are worth today. Risk analysis helps you decide what return you would require before buying.</p>
+<h4>Value a share</h4>
+<p>In a <strong>dividend discount model (DDM)</strong>, the <strong>required return</strong> <code>r</code> is the rate used to discount expected dividends. <code>D₀</code> is the dividend just paid, <code>D₁</code> is the next expected dividend, <code>g</code> is the growth rate, and <code>P₀</code> is the value today.</p>
+<div class="table-frame"><table class="two-column">
+<thead>
+<tr>
+<th scope="col">What you know</th>
+<th scope="col">Model to use</th>
+</tr>
+</thead>
+<tbody><tr>
+<th scope="row">Fixed preferred dividend continuing forever</th>
+<td data-label="Model to use"><code class="formula">P₀ = D/r</code> if the next payment is one period away.</td>
+</tr>
+<tr>
+<th scope="row">Dividend and sale price in one year</th>
+<td data-label="Model to use"><code class="formula">P₀ = (D₁+P₁)/(1+r)</code>. With several years, discount each dividend and the sale price from its own date.</td>
+</tr>
+<tr>
+<th scope="row">Dividends grow at a constant rate forever</th>
+<td data-label="Model to use"><strong>Gordon Growth</strong> uses <code class="formula">P₀ = D₁/(r−g)</code> and requires <code class="formula">r &gt; g</code>. If given <code>D₀</code>, calculate <code class="formula">D₁ = D₀ × (1+g)</code>. Use <code class="formula">r = D₁/P₀ + g</code> to estimate the return implied by a given share price.</td>
+</tr>
+<tr>
+<th scope="row">Early growth differs from stable growth</th>
+<td data-label="Model to use">Project dividends through year <code>N</code>. At year <code>N</code>, calculate the <strong>terminal value</strong>, the value there of later dividends, as <code class="formula">Dₙ₊₁/(r−g_stable)</code>. Discount that value and the earlier dividends to today. When using <code>NPV</code> on year-end flows, add terminal value to year <code>N</code>’s dividend.</td>
+</tr>
+<tr>
+<th scope="row">The first dividend starts in a later year</th>
+<td data-label="Model to use">If the first dividend is in year <code>k</code> and growth is constant thereafter, find the value at <code class="formula">k−1</code> using Gordon Growth, then discount it to today.</td>
+</tr>
+<tr>
+<th scope="row">Comparable stock prices and earnings</th>
+<td data-label="Model to use"><strong>P/E</strong> is price divided by earnings per share (<strong>EPS</strong>). Multiply a comparable P/E by the target’s EPS to estimate price. Match forward multiples with forecast EPS and trailing multiples with past EPS. Growth and risk can explain differences in multiples.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Worked examples from class.</strong> Johnson &amp; Johnson’s workbook inputs are $4.52 just paid, 5% dividend growth, and a 9% required return. First find the next dividend, <code class="formula">$4.52 × 1.05 = $4.746</code>. Then divide by <code class="formula">9%−5%</code> to get <mark class="answer">$118.65</mark> per share. In the delayed-dividend example, the first $0.50 payment is in year 4, with 8% growth and a 10% required return. Its value is <code class="formula">$0.50/(10%−8%) = $25.00</code> at year 3, or <mark class="answer">$18.78</mark> today after discounting three years. Compare the model value with the market price to judge potential undervaluation or overvaluation under those assumptions.</p>
+<aside class="margin-note"><p><strong>Memory Trick</strong> <mark>Use the next expected dividend.</mark></p></aside>
+</article>
+<article class="entry" id="page-8"><h3 class="entry-title">Equity Risk and Return</h3><h4>Calculate and interpret risk and return</h4>
+<div class="table-frame"><table class="two-column">
+<thead>
+<tr>
+<th scope="col">Concept</th>
+<th scope="col">How to use it</th>
+</tr>
+</thead>
+<tbody><tr>
+<th scope="row"><strong>Realized return</strong> is what the investor earned</th>
+<td data-label="How to use it">Dollar return = dividend + ending price − beginning price. Divide by beginning price for percentage return. Across periods, multiply <code>(1+return)</code> factors and subtract 1. For the compound average, use <code class="formula">=PRODUCT(growth_factors)^(1/periods)-1</code>.</td>
+</tr>
+<tr>
+<th scope="row"><strong>Expected return</strong> is what the investor forecasts</th>
+<td data-label="How to use it">Multiply each possible return by its probability and add. Excel <code>SUMPRODUCT</code> does both steps. For expected portfolio return, weight each investment’s expected return by its share of portfolio market value.</td>
+</tr>
+<tr>
+<th scope="row"><strong>Volatility</strong> is how widely returns vary</th>
+<td data-label="How to use it">Measure it with standard deviation, such as <code class="formula">=STDEV.S(return_range)</code> for historical sample data. With scenarios, subtract expected return from each outcome, square each difference, weight by probability, add, and take the square root.</td>
+</tr>
+<tr>
+<th scope="row"><strong>Diversification</strong> spreads exposure across holdings</th>
+<td data-label="How to use it"><strong>Correlation</strong> measures how returns move together. Lower correlation generally helps reduce company-specific risk. With a correlation of −1, the right weights can eliminate volatility in a two-asset portfolio. A typical diversified stock portfolio still faces <strong>systematic risk</strong>, which affects the broad market.</td>
+</tr>
+<tr>
+<th scope="row"><strong>Beta</strong> measures sensitivity to market movements</th>
+<td data-label="How to use it">Beta above 1 means greater sensitivity than the market. A beta between 0 and 1 means lower sensitivity. For a portfolio, multiply each holding’s beta by its market-value weight and add. In historical data, estimate a stock’s beta with <code class="formula">=SLOPE(stock_returns,market_returns)</code> on matching dates.</td>
+</tr>
+</tbody></table></div>
+<p><strong>CAPM in three steps.</strong> The <strong>Capital Asset Pricing Model (CAPM)</strong> estimates the return required for taking market risk. In the class worksheet, subtract the 4.5% risk-free rate from the 11% expected market return to find the <strong>market risk premium</strong> of 6.5%. Multiply the premium by beta of 1.2, then add back 4.5% to get <mark class="answer">12.30%</mark>. If the premium is given directly, start with that number. Use the result as a hurdle for an independent forecast or as the discount rate in a DDM.</p>
+<figure class="sketch" data-sketch="capm-flow">
+<figcaption>CAPM in the class worksheet</figcaption>
+<canvas width="700" height="170" role="img" aria-label="Multiply the 6.5% market risk premium by beta of 1.2 and add the 4.5% risk-free rate to get 12.30%" hidden></canvas>
+<pre class="diagram-source" aria-label="Multiply the 6.5% market risk premium by beta of 1.2 and add the 4.5% risk-free rate to get 12.30%">Market risk premium     Multiply by beta      Add the risk-free rate
+        6.5%         →        1.2          →          4.5%
+
+                      Required return = 12.30%</pre>
+</figure>
+
+<aside class="margin-note"><p><strong>Exam Tip</strong> <mark>Check whether the risk premium is already given.</mark></p></aside>
+</article>
+<article class="entry" id="page-9"><h3 class="entry-title">Equity Practice</h3><h4>Summary</h4>
+<p>Identify the dividend date before valuing a stock. Gordon Growth is especially sensitive when growth approaches the required return. Keep forecast, required, and realized returns distinct. Standard deviation measures total volatility, while beta measures sensitivity to market movements.</p>
+<h4>Revision questions</h4>
+<ol>
+<li>In the Johnson &amp; Johnson example, why does the numerator use $4.746? How would your setup change if $4.52 were the dividend expected next year?</li>
+<li>Why does the delayed-dividend example produce a value at year 3 when the first payment comes in year 4?</li>
+<li>Why should you pair a forward P/E with forecast EPS? How might two companies in the same industry have different multiples?</li>
+<li>What risk can diversification reduce? Which measure would you use to estimate the market-risk input for CAPM?</li>
+<li>Given the class CAPM inputs, show how you get the market risk premium and required return. How could you use that return in a valuation?</li>
+</ol>
+<figure class="sketch" data-sketch="dividend-line">
+<figcaption>Delayed dividend</figcaption>
+<canvas width="700" height="170" role="img" aria-label="The first $0.50 dividend is in year 4. The value in year 3 is $25.00 and in year 0 is $18.78." hidden></canvas>
+<pre class="diagram-source" aria-label="The first $0.50 dividend is in year 4. The value in year 3 is $25.00 and in year 0 is $18.78.">  $18.78                          $25.00      First $0.50
+     ↓                               ↓             ↓
+  Year 0 ──────────────────────── Year 3 ────── Year 4
+     ←────── Discount three years ───┘</pre>
+</figure>
+
+<aside class="margin-note"><p><strong>Common Mistake</strong> <mark>Check the date of the first dividend.</mark></p></aside>
+</article></section>
+<section class="chapter sheet" id="wacc" aria-labelledby="wacc-title">
+<header class="chapter-head"><p class="chapter-number">Chapter 11</p><h2 id="wacc-title">WACC</h2><span class="chapter-doodle" aria-hidden="true">✧</span></header>
+<article class="entry" id="page-10"><h3 class="entry-title">Weighted Average Cost of Capital</h3><p><strong>Weighted average cost of capital (WACC)</strong> combines the returns required by lenders, preferred shareholders, and common shareholders. It can serve as a <strong>hurdle rate</strong>, the minimum return used to screen a project of comparable risk using cash flows available to all capital providers. Use a project-specific hurdle when the project’s risk differs materially.</p>
+<h4>Calculate WACC</h4>
+<ol>
+<li><strong>Find the financing weights.</strong> For each source, multiply the current price by the number of bonds or shares outstanding to find market value. Divide by total market value, or use supplied target market weights. The weights must sum to 100%. An absent funding source gets a zero weight.</li>
+<li><strong>Calculate the costs.</strong> Use current borrowing yield or comparable YTM for debt. When the full <strong>interest tax shield</strong> applies, interest reduces corporate taxes, so multiply the pretax yield by <code class="formula">(1−marginal corporate tax rate)</code>. Preferred cost is annual dividend ÷ current preferred price. Common equity cost uses CAPM or <code class="formula">D₁/current share price + g</code> for a stable dividend payer. Blend the two estimates when the problem specifies a blend.</li>
+<li><strong>Weight the costs and add.</strong> Multiply each cost by its weight and sum the three contributions. In Excel, <code class="formula">=SUMPRODUCT(weights,component_costs)</code> works when the debt cost in the range is already after tax. If the firm only uses common equity, WACC equals its common equity cost.</li>
+</ol>
+<p>If a new-issue question specifies the <strong>net-proceeds approach</strong>, <strong>flotation costs</strong> are fees paid to issue securities. Use the price after those fees in the preferred or dividend-growth formula. For a percentage fee, net proceeds per share are <code class="formula">price × (1−fee rate)</code>.</p>
+<h4>Worked example from class</h4>
+<p>The WACC Explorer’s EMT baseline and the Bay State case use the same financing mix.</p>
+<div class="table-frame"><table class="multi-column">
+<thead>
+<tr>
+<th scope="col">Source</th>
+<th scope="col">Weight</th>
+<th scope="col">Component cost</th>
+<th scope="col">Contribution to WACC</th>
+</tr>
+</thead>
+<tbody><tr>
+<th scope="row">Debt</th>
+<td data-label="Weight">30%</td>
+<td data-label="Component cost"><code class="formula">6% × (1−25%) = 4.50%</code></td>
+<td data-label="Contribution to WACC">1.35%</td>
+</tr>
+<tr>
+<th scope="row">Preferred</th>
+<td data-label="Weight">10%</td>
+<td data-label="Component cost"><code class="formula">$4/$50 = 8.00%</code></td>
+<td data-label="Contribution to WACC">0.80%</td>
+</tr>
+<tr>
+<th scope="row">Common equity</th>
+<td data-label="Weight">60%</td>
+<td data-label="Component cost">Average of CAPM <code class="formula">4% + 1.2 × 5.5% = 10.60%</code> and DDM <code class="formula">$2/$25 + 2.4% = 10.40%</code>, giving 10.50%</td>
+<td data-label="Contribution to WACC">6.30%</td>
+</tr>
+<tr>
+<th scope="row">Total</th>
+<td data-label="Weight">100%</td>
+<td data-label="Component cost"></td>
+<td data-label="Contribution to WACC"><mark class="answer">8.45%</mark></td>
+</tr>
+</tbody></table></div>
+<aside class="margin-note"><p><strong>Common Mistake</strong> <mark>Apply the debt tax adjustment once.</mark></p></aside>
+</article>
+<article class="entry" id="page-11"><h3 class="entry-title">WACC and Project Decisions</h3><h4>Use the hurdle in a project decision</h4>
+<ul>
+<li><strong>Net present value (NPV)</strong> is the value of future project cash flows today minus the initial cost. For regular end-of-period cash flows, use <code class="formula">=NPV(hurdle,future_cash_flows)+initial_cash_flow</code> with the initial outlay entered as a negative number. A positive NPV adds value, zero just earns the hurdle, and negative NPV falls short. For a same-risk acquisition with level cash flows forever starting in year 1, their PV is <code class="formula">annual cash flow/WACC</code> before subtracting the purchase price.</li>
+<li><strong>Internal rate of return (IRR)</strong> is the discount rate that makes NPV zero. Enter the initial outlay and all later cash flows in <code class="formula">=IRR(all_cash_flows)</code>. For a conventional independent project with an initial outlay followed by inflows, IRR above the appropriate hurdle clears the screen.</li>
+</ul>
+<h4>Summary</h4>
+<p>Use market values for weights and apply the tax adjustment to debt once. A higher hurdle lowers NPV when future cash inflows stay fixed. IRR stays the same because it comes from the cash flows. Using more lower-cost debt can reduce WACC if costs stay fixed. If increased borrowing raises investors’ required returns, recalculate both the weights and the costs.</p>
+<h4>Revision questions</h4>
+<ol>
+<li>In the EMT example, why is the debt cost 4.50% before it goes into the weighted average? Why is its contribution 1.35%?</li>
+<li>What would you recheck if the quoted market value of the common shares rose while the value of debt and preferred stayed fixed?</li>
+<li>Why does the initial outlay sit outside Excel’s <code>NPV</code> function and inside its <code>IRR</code> function?</li>
+<li>A project is riskier than the company’s usual projects. What should you reconsider before comparing its IRR with the company’s WACC?</li>
+<li>If the discount rate rises while conventional project cash flows stay fixed, what happens to NPV and IRR?</li>
+</ol>
+<figure class="sketch" data-sketch="project-line">
+<figcaption>Project cash flows</figcaption>
+<canvas width="700" height="170" role="img" aria-label="Discount future cash flows back to period 0 at the hurdle rate. The initial outlay occurs in period 0." hidden></canvas>
+<pre class="diagram-source" aria-label="Discount future cash flows back to period 0 at the hurdle rate. The initial outlay occurs in period 0.">  Initial outlay             Future cash flows
+        ↓                     ↓       ↓       ↓
+        0 ─────────────────── 1 ───── 2 ───── 3
+        ←──────── Discount at the hurdle ────┘</pre>
+</figure>
+
+<aside class="margin-note"><p><strong>Exam Tip</strong> <mark>IRR includes the initial outlay.</mark></p></aside>
+</article></section>
+    <section class="chapter sheet" id="problem-sets" aria-labelledby="problem-sets-title">
+      <header class="chapter-head"><h2 id="problem-sets-title">Problem Sets</h2></header>
+      <p class="practice-intro">Choose a topic to begin. Each set gives you feedback as you work.</p>
+      <div class="practice-grid">
+      <a class="set-link" href="practice.html#TVM-application-title">
+        <span class="set-chapters">Chapters 4–5</span>
+        <h3 class="set-name">Time Value of Money</h3>
+        <span class="set-desc">Present and future value, annuities, and loans.</span>
+        <span class="set-action">25 practice questions <span aria-hidden="true">↗</span></span>
+      </a>
+      <a class="set-link" href="practice.html#Bonds-application-title">
+        <span class="set-chapters">Chapter 7</span>
+        <h3 class="set-name">Bonds</h3>
+        <span class="set-desc">Bond prices, yields, and interest-rate changes.</span>
+        <span class="set-action">25 practice questions <span aria-hidden="true">↗</span></span>
+      </a>
+      <a class="set-link" href="practice.html#Equities-application-title">
+        <span class="set-chapters">Chapters 8–10</span>
+        <h3 class="set-name">Equity</h3>
+        <span class="set-desc">Stock valuation, risk, return, and CAPM.</span>
+        <span class="set-action">25 practice questions <span aria-hidden="true">↗</span></span>
+      </a>
+      <a class="set-link" href="practice.html#WACC-application-title">
+        <span class="set-chapters">Chapter 11</span>
+        <h3 class="set-name">WACC</h3>
+        <span class="set-desc">Cost of capital and project decisions.</span>
+        <span class="set-action">25 practice questions <span aria-hidden="true">↗</span></span>
+      </a>
+      </div>
+    </section>
+    <div class="end"><a href="#top">↑ Back to top</a></div>
+  </main>
+</div>
+<script src="assets/notebook.js" defer></script>
 </body>
 </html>
