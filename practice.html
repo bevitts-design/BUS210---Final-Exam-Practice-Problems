@@ -904,12 +904,14 @@
     function openLinkedPractice() {
         const fragment = location.hash.slice(1);
         const link = /^(TVM|Bonds|Equities|WACC)(?:-application(?:-title)?)?$/.exec(fragment);
-        if (!link) return;
-        const topic = link[1];
-        const tab = document.querySelector('.tab-link[data-topic="' + topic + '"]');
-        const target = document.getElementById(fragment);
-        if (!tab || !target) return;
+        const topic = link?.[1] ?? new URLSearchParams(location.search).get('topic');
+        const tab = [...document.querySelectorAll('.tab-link')].find(button => button.dataset.topic === topic);
+        if (!tab) return;
         openGroup({ currentTarget: tab }, topic);
+
+        // Bookmarked anchors still jump to the requested section. Topic tiles start at the top.
+        const target = link && document.getElementById(fragment);
+        if (!target) return;
         requestAnimationFrame(() => {
             if (target.tabIndex === -1 && target.hasAttribute('tabindex')) target.focus({ preventScroll: true });
             target.scrollIntoView({ block: 'start' });

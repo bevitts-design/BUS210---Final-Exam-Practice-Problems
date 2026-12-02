@@ -87,7 +87,7 @@ const contentNav = themes.map(t=>'<a href="#'+t.id+'"><span class="index-number"
 const cards = themes.map(({key, title, chapters, description})=>{
   const count = applicationQuestions[key]?.length
   if (!count) throw new Error('No practice questions found for ' + key)
-  return `      <a class="set-link" href="practice.html#${key}-application-title">
+  return `      <a class="set-link" href="practice.html?topic=${key}">
         <span class="set-chapters">${chapters}</span>
         <h3 class="set-name">${title}</h3>
         <span class="set-desc">${description}</span>
